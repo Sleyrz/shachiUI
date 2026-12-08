@@ -1,0 +1,253 @@
+.circle-button {
+  --cb-bg: transparent;
+  --cb-fg: currentColor;
+  --cb-ring: transparent;
+  --cb-ring-width: 0px;
+
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--cb-bg);
+  color: var(--cb-fg);
+  box-shadow: inset 0 0 0 var(--cb-ring-width) var(--cb-ring);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.circle-button__icon {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+}
+
+.circle-button:focus-visible {
+  outline: 2px solid var(--color-brand-sea-accent);
+  outline-offset: 2px;
+}
+
+.circle-button--small {
+  width: 32px;
+  height: 32px;
+}
+
+.circle-button--medium {
+  width: 40px;
+  height: 40px;
+}
+
+.circle-button--large {
+  width: 48px;
+  height: 48px;
+}
+
+.circle-button--primary {
+  --cb-accent: var(--color-brand-sea-default);
+  --cb-tint: var(--color-brand-sea-bg);
+  --cb-strong-tint: var(--color-brand-sea-300);
+  --cb-on-strong-tint: var(--color-brand-sea-dark);
+
+  --cb-solid-bg: var(--color-brand-sea-500);
+  --cb-solid-fg: var(--color-brand-neutral-0);
+  --cb-solid-hover-bg: var(--color-brand-sea-hover);
+  --cb-solid-hover-fg: var(--color-brand-neutral-0);
+  --cb-solid-pressed-bg: var(--color-brand-sea-default);
+  --cb-solid-pressed-fg: var(--color-brand-neutral-0);
+  --cb-solid-pressed-ring: transparent;
+  --cb-solid-selected-bg: var(--color-brand-sea-dark);
+  --cb-solid-selected-ring: var(--color-brand-sea-bg);
+}
+
+.circle-button--neutral {
+  --cb-accent: var(--color-brand-neutral-800);
+  --cb-tint: var(--color-brand-neutral-200);
+  --cb-strong-tint: var(--color-brand-neutral-400);
+  --cb-on-strong-tint: var(--color-brand-neutral-800);
+
+  --cb-solid-bg: var(--color-brand-neutral-400);
+  --cb-solid-fg: var(--color-brand-neutral-950);
+  --cb-solid-hover-bg: var(--color-brand-neutral-600);
+  --cb-solid-hover-fg: var(--color-brand-neutral-0);
+  --cb-solid-pressed-bg: var(--color-brand-neutral-800);
+  --cb-solid-pressed-fg: var(--color-brand-neutral-0);
+  --cb-solid-pressed-ring: transparent;
+  --cb-solid-selected-bg: var(--color-brand-neutral-950);
+  --cb-solid-selected-ring: var(--color-brand-neutral-200);
+}
+
+.circle-button--secondary {
+  --cb-accent: var(--color-brand-sea-dark);
+  --cb-tint: var(--color-brand-sea-bg);
+  --cb-strong-tint: var(--color-brand-sea-300);
+  --cb-on-strong-tint: var(--color-brand-sea-dark);
+
+  --cb-solid-bg: var(--color-brand-sea-bg);
+  --cb-solid-fg: var(--color-brand-sea-dark);
+  --cb-solid-hover-bg: var(--color-brand-sea-300);
+  --cb-solid-hover-fg: var(--color-brand-sea-dark);
+  --cb-solid-pressed-bg: var(--color-brand-sea-500);
+  --cb-solid-pressed-fg: var(--color-brand-neutral-950);
+  --cb-solid-pressed-ring: transparent;
+  --cb-solid-selected-bg: var(--color-brand-sea-default);
+  --cb-solid-selected-ring: var(--color-brand-sea-bg);
+}
+
+.circle-button--warning {
+  --cb-accent: var(--color-feedback-warning-text-on-tint);
+  --cb-tint: var(--color-feedback-warning-tint);
+  --cb-strong-tint: var(--color-feedback-warning-hover);
+  --cb-on-strong-tint: var(--color-brand-neutral-800);
+
+  --cb-solid-bg: var(--color-feedback-warning-strong);
+  --cb-solid-fg: var(--color-brand-neutral-0);
+  --cb-solid-hover-bg: var(--color-feedback-warning-hover);
+  --cb-solid-hover-fg: var(--color-brand-neutral-800);
+  --cb-solid-pressed-bg: var(--color-feedback-warning-text-on-tint);
+  --cb-solid-pressed-fg: var(--color-brand-neutral-0);
+  --cb-solid-pressed-ring: var(--color-brand-neutral-800);
+  --cb-solid-selected-bg: var(--color-feedback-warning-text-on-tint);
+  --cb-solid-selected-ring: var(--color-feedback-warning-tint);
+}
+
+.circle-button--danger {
+  --cb-accent: var(--color-feedback-danger-strong);
+  --cb-tint: var(--color-feedback-danger-tint);
+  --cb-strong-tint: var(--color-feedback-danger-hover);
+  --cb-on-strong-tint: var(--color-brand-neutral-800);
+
+  --cb-solid-bg: var(--color-feedback-danger-strong);
+  --cb-solid-fg: var(--color-brand-neutral-0);
+  --cb-solid-hover-bg: var(--color-feedback-danger-hover);
+  --cb-solid-hover-fg: var(--color-brand-neutral-800);
+  --cb-solid-pressed-bg: var(--color-feedback-danger-strong);
+  --cb-solid-pressed-fg: var(--color-brand-neutral-0);
+  --cb-solid-pressed-ring: var(--color-brand-neutral-800);
+  --cb-solid-selected-bg: var(--color-feedback-danger-strong);
+  --cb-solid-selected-ring: var(--color-feedback-danger-tint);
+}
+
+.circle-button--info {
+  --cb-accent: var(--color-feedback-info-strong);
+  --cb-tint: var(--color-feedback-info-tint);
+  --cb-strong-tint: var(--color-feedback-info-hover);
+  --cb-on-strong-tint: var(--color-brand-sea-dark);
+
+  --cb-solid-bg: var(--color-feedback-info-strong);
+  --cb-solid-fg: var(--color-brand-neutral-0);
+  --cb-solid-hover-bg: var(--color-feedback-info-hover);
+  --cb-solid-hover-fg: var(--color-brand-sea-dark);
+  --cb-solid-pressed-bg: var(--color-feedback-info-strong);
+  --cb-solid-pressed-fg: var(--color-brand-neutral-0);
+  --cb-solid-pressed-ring: var(--color-brand-neutral-800);
+  --cb-solid-selected-bg: var(--color-feedback-info-strong);
+  --cb-solid-selected-ring: var(--color-feedback-info-tint);
+}
+
+.circle-button--success {
+  --cb-accent: var(--color-feedback-success-strong);
+  --cb-tint: var(--color-feedback-success-tint);
+  --cb-strong-tint: var(--color-feedback-success-hover);
+  --cb-on-strong-tint: var(--color-brand-eco-dark);
+
+  --cb-solid-bg: var(--color-feedback-success-strong);
+  --cb-solid-fg: var(--color-brand-neutral-0);
+  --cb-solid-hover-bg: var(--color-feedback-success-hover);
+  --cb-solid-hover-fg: var(--color-brand-eco-dark);
+  --cb-solid-pressed-bg: var(--color-feedback-success-strong);
+  --cb-solid-pressed-fg: var(--color-brand-neutral-0);
+  --cb-solid-pressed-ring: var(--color-brand-neutral-800);
+  --cb-solid-selected-bg: var(--color-feedback-success-strong);
+  --cb-solid-selected-ring: var(--color-feedback-success-tint);
+}
+
+.circle-button--solid {
+  --cb-bg: var(--cb-solid-bg);
+  --cb-fg: var(--cb-solid-fg);
+}
+
+.circle-button--solid:hover:not(:disabled) {
+  --cb-bg: var(--cb-solid-hover-bg);
+  --cb-fg: var(--cb-solid-hover-fg);
+}
+
+.circle-button--solid[aria-pressed='true']:not(:disabled) {
+  --cb-bg: var(--cb-solid-selected-bg);
+  --cb-fg: var(--color-brand-neutral-0);
+  --cb-ring: var(--cb-solid-selected-ring);
+  --cb-ring-width: 2px;
+}
+
+.circle-button--solid:active:not(:disabled) {
+  --cb-bg: var(--cb-solid-pressed-bg);
+  --cb-fg: var(--cb-solid-pressed-fg);
+  --cb-ring: var(--cb-solid-pressed-ring);
+  --cb-ring-width: 2px;
+}
+
+.circle-button--ghost {
+  --cb-fg: var(--cb-accent);
+}
+
+.circle-button--ghost:hover:not(:disabled) {
+  --cb-bg: var(--cb-tint);
+}
+
+.circle-button--ghost:active:not(:disabled),
+.circle-button--ghost[aria-pressed='true']:not(:disabled) {
+  --cb-bg: var(--cb-strong-tint);
+  --cb-fg: var(--cb-on-strong-tint);
+}
+
+.circle-button--ghost[aria-pressed='true']:not(:disabled)::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 8px);
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: var(--cb-on-strong-tint);
+  transform: translateX(-50%);
+}
+
+.circle-button--outline {
+  --cb-fg: var(--cb-accent);
+  --cb-ring: var(--cb-accent);
+  --cb-ring-width: 1px;
+}
+
+.circle-button--outline:hover:not(:disabled) {
+  --cb-bg: var(--cb-tint);
+}
+
+.circle-button--outline:active:not(:disabled),
+.circle-button--outline[aria-pressed='true']:not(:disabled) {
+  --cb-bg: var(--cb-strong-tint);
+  --cb-fg: var(--cb-on-strong-tint);
+}
+
+.circle-button--outline[aria-pressed='true']:not(:disabled) {
+  --cb-ring-width: 2px;
+}
+
+.circle-button:disabled {
+  --cb-fg: var(--color-brand-neutral-600);
+  cursor: not-allowed;
+}
+
+.circle-button--solid:disabled {
+  --cb-bg: var(--color-brand-neutral-200);
+}
+
+.circle-button--outline:disabled {
+  --cb-ring: var(--color-brand-neutral-400);
+}
