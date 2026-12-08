@@ -89,7 +89,6 @@ const states: { name: string; props: Partial<TextareaProps> }[] = [
   { name: 'Disabled', props: { disabled: true, defaultValue: sample.value } },
 ]
 
-/** Every state from the design. Hover and focus are live: point at or click a field. */
 export const AllStates: Story = {
   parameters: { layout: 'padded' },
   render: (args) => (

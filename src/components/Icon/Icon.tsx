@@ -11,9 +11,7 @@ const sizeToPx: Record<IconSize, number> = {
 
 export type IconProps = Omit<SVGProps<SVGSVGElement>, 'name'> & {
   name: IconName
-  /** small = 12px, medium = 16px, large = 24px. A number sets the size in px. */
   size?: IconSize | number
-  /** Accessible label. Without it the icon is decorative (aria-hidden). */
   title?: string
 }
 

@@ -6,24 +6,17 @@ import './RadioGroup.css'
 export type RadioGroupOrientation = 'vertical' | 'horizontal'
 
 export type RadioGroupProps = Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> & {
-  /** Group label (the question the options answer). */
   label: ReactNode
-  /** Shared `name` for the radios; generated when omitted. */
   name?: string
-  /** Selected value (controlled). */
   value?: string
-  /** Initially selected value (uncontrolled). */
   defaultValue?: string
   onChange?: (value: string, event: ChangeEvent<HTMLInputElement>) => void
-  /** Validation status for the whole group: colors every control and the message. */
   status?: RadioStatus
-  /** Text under the group: hint or validation message. */
   helperText?: ReactNode
   required?: boolean
   disabled?: boolean
   readOnly?: boolean
   orientation?: RadioGroupOrientation
-  /** `Radio` components. */
   children: ReactNode
 }
 

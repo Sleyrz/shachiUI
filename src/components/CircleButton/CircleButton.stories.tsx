@@ -56,7 +56,6 @@ export const Outline: Story = { args: { variant: 'outline' } }
 export const Selected: Story = { args: { selected: true } }
 export const Disabled: Story = { args: { disabled: true } }
 
-/** Toggle button: click to switch `aria-pressed`. */
 export const Toggle: Story = {
   args: { variant: 'ghost' },
   render: function ToggleStory(args) {
@@ -71,10 +70,6 @@ const stateColumns = [
   { label: 'Disabled', props: { disabled: true } },
 ] as const
 
-/**
- * Every style × color × size, in the Figma canvas order.
- * Hover, focus and pressed are live: point at, tab to or click a button.
- */
 export const AllVariants: Story = {
   parameters: { layout: 'padded' },
   render: (args) => (

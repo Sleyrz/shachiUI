@@ -12,17 +12,12 @@ export type SwitchColor =
   | 'disabled'
 
 export type SwitchProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'color'> & {
-  /** Setting label. The whole row (control and label) is the click target. */
   label: ReactNode
-  /** Track color. Sea by default; use semantic colors only when they carry meaning. */
   color?: SwitchColor
-  /** Text under the label. */
   helperText?: ReactNode
-  /** Class name for the row element. */
   className?: string
 }
 
-/** A setting that takes effect immediately. */
 export function Switch({
   label,
   color = 'sea',
@@ -36,7 +31,6 @@ export function Switch({
   const inputId = id ?? generatedId
   const helperId = helperText ? `${inputId}-helper` : undefined
 
-  // Like Button: `color="disabled"` and `disabled` are the same thing.
   const isDisabled = disabled || color === 'disabled'
   const resolvedColor = isDisabled ? 'disabled' : color
 
@@ -47,7 +41,6 @@ export function Switch({
       <input
         id={inputId}
         type="checkbox"
-        // A native checkbox with role="switch" exposes its checked state as aria-checked.
         role="switch"
         className="switch__input"
         disabled={isDisabled}

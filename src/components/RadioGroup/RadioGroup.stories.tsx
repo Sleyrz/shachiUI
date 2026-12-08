@@ -89,7 +89,6 @@ export const Horizontal: Story = {
   ),
 }
 
-/** Controlled: the selected value lives in the parent. */
 export const Controlled: Story = {
   render: function ControlledStory(args: RadioGroupProps) {
     const [value, setValue] = useState('express')

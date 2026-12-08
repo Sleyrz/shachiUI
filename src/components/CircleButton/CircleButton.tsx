@@ -16,19 +16,11 @@ export type CircleButtonColor =
 export type CircleButtonSize = 'small' | 'medium' | 'large'
 
 export type CircleButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'color'> & {
-  /** Accessible name for the icon action (the button has no visible text). */
   'aria-label': string
-  /** Figma "Style": Solid, Ghost or Outline. */
   variant?: CircleButtonStyle
   color?: CircleButtonColor
-  /** small = 32px, medium = 40px, large = 48px. */
   size?: CircleButtonSize
-  /**
-   * Toggle state. Leave undefined for a regular action button; pass true/false
-   * to make it a toggle (sets `aria-pressed`).
-   */
   selected?: boolean
-  /** Custom icon; defaults to the plus icon from the design. */
   icon?: ReactNode
 }
 

@@ -48,7 +48,6 @@ const columns: { name: string; props: Partial<BadgeProps> }[] = [
   { name: 'Dismissible, disabled', props: { onDismiss: () => {}, disabled: true } },
 ]
 
-/** Every variant and color. Hover the × and tab to it to see hover and focus. */
 export const AllStates: Story = {
   parameters: { layout: 'padded' },
   render: (args) => (
@@ -83,7 +82,6 @@ export const AllStates: Story = {
   ),
 }
 
-/** The examples from the Figma page: status labels and removable filters. */
 export const Examples: Story = {
   parameters: { layout: 'padded' },
   render: function Render(args) {

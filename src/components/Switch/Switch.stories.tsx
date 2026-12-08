@@ -45,7 +45,6 @@ export const On: Story = { args: { defaultChecked: true } }
 export const WithoutHelper: Story = { args: { helperText: undefined } }
 export const Disabled: Story = { args: { disabled: true, defaultChecked: true } }
 
-/** Every color, off and on. Click any switch, and tab to see focus. */
 export const AllStates: Story = {
   parameters: { layout: 'padded' },
   render: (args) => (

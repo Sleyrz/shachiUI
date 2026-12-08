@@ -5,7 +5,6 @@ import { Input, type InputProps, type InputStatus, type InputType } from './Inpu
 const statuses: InputStatus[] = ['default', 'error', 'warning', 'success']
 const types: InputType[] = ['email', 'text', 'tel', 'url']
 
-/** Sample content per design Type (E-mail, Short text, Phone, URL). */
 const samples: Record<
   InputType,
   {
@@ -150,7 +149,6 @@ function stateProps(type: InputType): { name: string; props: Partial<InputProps>
   ]
 }
 
-/** Every state × type from the design. Hover and focus are live: point at or click a field. */
 export const AllStates: Story = {
   parameters: { layout: 'padded' },
   render: () => (

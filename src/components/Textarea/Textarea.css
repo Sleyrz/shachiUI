@@ -56,14 +56,12 @@
   opacity: 1;
 }
 
-/* Hover (only for the neutral, editable field) */
 .textarea--default:not(.textarea--read-only):not(.textarea--disabled)
   .textarea__control:hover:not(:focus) {
   --textarea-bg: var(--color-bg-surface);
   --textarea-border: var(--color-brand-sea-dark);
 }
 
-/* Focus */
 .textarea__control:focus {
   box-shadow: 0 0 2px var(--spacing-3xs) var(--color-brand-sea-accent);
 }
@@ -74,7 +72,6 @@
   font-size: var(--font-size-sm);
 }
 
-/* Statuses */
 .textarea--error {
   --textarea-bg: var(--color-feedback-danger-tint);
   --textarea-border: var(--color-feedback-danger-strong);

@@ -51,13 +51,11 @@
   opacity: 1;
 }
 
-/* Hover (only for the neutral, editable field) */
 .input--default:not(.input--read-only):not(.input--disabled) .input__control:hover:not(:focus) {
   --input-bg: var(--color-bg-surface);
   --input-border: var(--color-brand-sea-dark);
 }
 
-/* Focus */
 .input__control:focus-visible,
 .input__control:focus {
   box-shadow: 0 0 1px var(--color-brand-sea-accent);
@@ -69,7 +67,6 @@
   font-size: var(--font-size-sm);
 }
 
-/* Statuses */
 .input--error {
   --input-bg: var(--color-feedback-danger-tint);
   --input-border: var(--color-feedback-danger-strong);

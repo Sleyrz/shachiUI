@@ -43,7 +43,6 @@ export const Inverse: Story = {
   ],
 }
 
-/** Every tone and size. Inverse sits on a filled sea surface. */
 export const AllVariants: Story = {
   parameters: { layout: 'padded' },
   render: (args) => (
@@ -107,10 +106,6 @@ const card: CSSProperties = {
   background: 'var(--color-bg-card)',
 }
 
-/**
- * The "In context" frame from Figma. Where visible text names what is loading,
- * the spinner gets label={null} and the text carries the meaning.
- */
 export const InContext: Story = {
   parameters: { layout: 'padded' },
   render: () => (

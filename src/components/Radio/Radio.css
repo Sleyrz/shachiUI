@@ -1,8 +1,6 @@
 .radio {
-  /* Unchecked */
   --radio-bg: var(--color-brand-sea-bg);
   --radio-border: var(--color-brand-sea-default);
-  /* Checked: fill and border share one color */
   --radio-checked: var(--color-brand-sea-default);
   --radio-dot: var(--color-text-default);
   --radio-label-fg: var(--color-text-primary);
@@ -19,7 +17,6 @@
   cursor: pointer;
 }
 
-/* Native input stays in the DOM for keyboard, forms and screen readers. */
 .radio__input {
   position: absolute;
   width: 1px;
@@ -64,14 +61,12 @@
   transform: translate(-50%, -50%);
 }
 
-/* Hover (only for the neutral, editable radio) */
 .radio--default:not(.radio--read-only):not(.radio--disabled):hover {
   --radio-bg: var(--color-bg-surface);
   --radio-border: var(--color-brand-sea-dark);
   --radio-checked: var(--color-brand-sea-dark);
 }
 
-/* Focus */
 .radio__input:focus-visible + .radio__control {
   box-shadow: 0 0 2px var(--spacing-3xs) var(--color-brand-sea-accent);
 }
@@ -100,7 +95,6 @@
   font-size: var(--font-size-sm);
 }
 
-/* Statuses */
 .radio--error {
   --radio-bg: var(--color-feedback-danger-tint);
   --radio-border: var(--color-feedback-danger-strong);
@@ -122,7 +116,6 @@
   --radio-helper-fg: var(--color-feedback-success-strong);
 }
 
-/* In a group the option description stays neutral; the group shows the message. */
 .radio--grouped {
   --radio-helper-fg: var(--color-text-secondary);
 }
@@ -134,7 +127,6 @@
   cursor: default;
 }
 
-/* Disabled: checked keeps the gray fill and shows a gray dot */
 .radio--disabled {
   --radio-bg: var(--color-brand-neutral-200);
   --radio-border: var(--color-brand-neutral-500);

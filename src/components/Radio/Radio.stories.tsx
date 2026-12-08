@@ -68,7 +68,6 @@ const rows: { name: string; props: Partial<RadioProps> }[] = [
   { name: 'Disabled', props: { disabled: true } },
 ]
 
-/** Every state, unchecked and checked. Hover and focus are live. */
 export const AllStates: Story = {
   parameters: { layout: 'padded' },
   render: (args) => (

@@ -12,17 +12,11 @@ import './Checkbox.css'
 export type CheckboxStatus = 'default' | 'error' | 'warning' | 'success'
 
 export type CheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
-  /** Option label. The whole row (control and label) is the click target. */
   label: ReactNode
-  /** Validation status: colors the control and the helper text. */
   status?: CheckboxStatus
-  /** Text under the label: description or validation message. */
   helperText?: ReactNode
-  /** Partly selected parent (e.g. "Select all" when only some children are on). */
   indeterminate?: boolean
-  /** Shows the value but blocks changes (native checkboxes have no read-only mode). */
   readOnly?: boolean
-  /** Class name for the row element. */
   className?: string
 }
 
@@ -47,7 +41,6 @@ export function Checkbox({
   const inputId = id ?? generatedId
   const helperId = helperText ? `${inputId}-helper` : undefined
 
-  // Inside a CheckboxGroup the group owns name, selection and shared state.
   const group = useCheckboxGroup()
   const status = ownStatus ?? group?.status ?? 'default'
   const disabled = ownDisabled || group?.disabled
@@ -66,7 +59,6 @@ export function Checkbox({
   const classes = [
     'checkbox',
     `checkbox--${status}`,
-    // Group status colors the control; the group shows the message itself.
     group && ownStatus === undefined && 'checkbox--grouped',
     readOnly && 'checkbox--read-only',
     disabled && 'checkbox--disabled',
@@ -76,7 +68,6 @@ export function Checkbox({
     .join(' ')
 
   const handleClick = (event: MouseEvent<HTMLInputElement>) => {
-    // Cancelling the click reverts the toggle, for mouse and the space key alike.
     if (readOnly) event.preventDefault()
     onClick?.(event)
   }
@@ -84,14 +75,12 @@ export function Checkbox({
   return (
     <label className={classes} htmlFor={inputId}>
       <input
-        // `indeterminate` exists only as a DOM property, not as an attribute.
         ref={(el) => {
           if (el) el.indeterminate = indeterminate
         }}
         id={inputId}
         type="checkbox"
         className="checkbox__input"
-        // In a group "required" means "pick at least one", which native validation can't express.
         required={group ? undefined : required}
         disabled={disabled}
         aria-invalid={status === 'error' || undefined}

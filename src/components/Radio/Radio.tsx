@@ -11,15 +11,10 @@ import './Radio.css'
 export type RadioStatus = 'default' | 'error' | 'warning' | 'success'
 
 export type RadioProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
-  /** Option label. The whole row (control and label) is the click target. */
   label: ReactNode
-  /** Validation status: colors the control and the helper text. */
   status?: RadioStatus
-  /** Text under the label: description or validation message. */
   helperText?: ReactNode
-  /** Shows the value but blocks changes (native radios have no read-only mode). */
   readOnly?: boolean
-  /** Class name for the row element. */
   className?: string
 }
 
@@ -43,7 +38,6 @@ export function Radio({
   const inputId = id ?? generatedId
   const helperId = helperText ? `${inputId}-helper` : undefined
 
-  // Inside a RadioGroup the group owns name, selection and shared state.
   const group = useRadioGroup()
   const status = ownStatus ?? group?.status ?? 'default'
   const disabled = ownDisabled || group?.disabled
@@ -63,7 +57,6 @@ export function Radio({
   const classes = [
     'radio',
     `radio--${status}`,
-    // Group status colors the control; the group shows the message itself.
     group && ownStatus === undefined && 'radio--grouped',
     readOnly && 'radio--read-only',
     disabled && 'radio--disabled',
@@ -73,7 +66,6 @@ export function Radio({
     .join(' ')
 
   const handleClick = (event: MouseEvent<HTMLInputElement>) => {
-    // Cancelling the click reverts the change, for mouse and arrow keys alike.
     if (readOnly) event.preventDefault()
     onClick?.(event)
   }
@@ -97,7 +89,6 @@ export function Radio({
       <span className="radio__content">
         <span className="radio__label">
           {label}
-          {/* In a group the asterisk sits on the group label. */}
           {required && !group && (
             <span className="radio__required" aria-hidden="true">
               *

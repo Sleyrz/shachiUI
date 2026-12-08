@@ -91,7 +91,6 @@ export const Horizontal: Story = {
   ),
 }
 
-/** Controlled: the selected values live in the parent. */
 export const Controlled: Story = {
   render: function ControlledStory(args: CheckboxGroupProps) {
     const [value, setValue] = useState<string[]>(['offers'])
@@ -106,10 +105,6 @@ export const Controlled: Story = {
   },
 }
 
-/**
- * "Select all" parent: indeterminate when only some options are on,
- * which is what the Figma description reserves the state for.
- */
 export const SelectAll: Story = {
   render: function SelectAllStory(args: CheckboxGroupProps) {
     const all = options.map((o) => o.value)

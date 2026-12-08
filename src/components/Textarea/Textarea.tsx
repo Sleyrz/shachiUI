@@ -4,13 +4,9 @@ import './Textarea.css'
 export type TextareaStatus = 'default' | 'error' | 'warning' | 'success'
 
 export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
-  /** Field label shown above the textarea. */
   label: ReactNode
-  /** Validation status: colors the field and the helper text. */
   status?: TextareaStatus
-  /** Text under the field: helper, read-only note or validation message. */
   helperText?: ReactNode
-  /** Class name for the wrapper element. */
   className?: string
 }
 

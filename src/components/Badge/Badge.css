@@ -1,9 +1,7 @@
 .badge {
-  /* Per color: strong (text, border, solid fill) and tint (outline fill). */
   --badge-strong: var(--color-brand-sea-default);
   --badge-tint: var(--color-brand-sea-bg);
 
-  /* Resolved per variant below. */
   --badge-bg: var(--badge-tint);
   --badge-border: var(--badge-strong);
   --badge-fg: var(--badge-strong);
@@ -44,7 +42,6 @@
   color: var(--badge-glyph);
 }
 
-/* Close button: 16px circle (20px in ghost), 24×24 hit area. */
 .badge__close {
   position: relative;
   display: inline-flex;
@@ -81,14 +78,12 @@
   color: var(--badge-close-hover-fg);
 }
 
-/* Keyboard focus draws an offset ring around the whole badge. */
 .badge:has(.badge__close:focus-visible) {
   box-shadow:
     0 0 0 var(--spacing-3xs) var(--color-bg-base),
     0 0 0 var(--spacing-2xs) var(--color-brand-sea-accent);
 }
 
-/* Colors */
 .badge--eco {
   --badge-strong: var(--color-brand-eco-default);
   --badge-tint: var(--color-brand-eco-bg);
@@ -119,7 +114,6 @@
   --badge-tint: var(--color-feedback-info-tint);
 }
 
-/* Solid: filled, no border, 4px corners, white content */
 .badge--solid {
   --badge-bg: var(--badge-strong);
   --badge-fg: var(--color-brand-neutral-0);
@@ -132,7 +126,6 @@
   border-radius: var(--radius-sm);
 }
 
-/* Ghost: white with a hairline border; color lives in the dot, icon and hover */
 .badge--ghost {
   --badge-bg: var(--color-bg-base);
   --badge-border: var(--color-border-default);
@@ -161,7 +154,6 @@
   background: var(--badge-glyph);
 }
 
-/* Disabled */
 .badge--disabled {
   --badge-bg: var(--color-brand-neutral-200);
   --badge-border: var(--color-brand-neutral-400);

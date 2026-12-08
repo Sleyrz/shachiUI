@@ -6,15 +6,10 @@ export type InputStatus = 'default' | 'error' | 'warning' | 'success'
 export type InputType = 'email' | 'text' | 'tel' | 'url'
 
 export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
-  /** Field label shown above the input. */
   label: ReactNode
-  /** Validation status: colors the field and the helper text. */
   status?: InputStatus
-  /** Text under the field: helper, read-only note or validation message. */
   helperText?: ReactNode
-  /** Matches the design's Type property: E-mail, Short text, Phone, URL. */
   type?: InputType
-  /** Class name for the wrapper element. */
   className?: string
 }
 

@@ -74,7 +74,6 @@ const columns: { name: string; props: Partial<CheckboxProps> }[] = [
   { name: 'Indeterminate', props: { checked: false, indeterminate: true } },
 ]
 
-/** Every state, unchecked, checked and indeterminate. Hover and focus are live. */
 export const AllStates: Story = {
   parameters: { layout: 'padded' },
   render: (args) => (

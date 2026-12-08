@@ -1,9 +1,7 @@
 .switch {
-  /* Off: tinted track, colored thumb */
   --switch-track-bg: var(--color-brand-sea-bg);
   --switch-border: var(--color-brand-sea-default);
   --switch-thumb: var(--color-brand-sea-dark);
-  /* On: solid track, white thumb */
   --switch-on: var(--color-brand-sea-default);
   --switch-thumb-on: var(--color-text-default);
   --switch-label-fg: var(--color-text-primary);
@@ -20,7 +18,6 @@
   cursor: pointer;
 }
 
-/* Native input stays in the DOM for keyboard, forms and screen readers. */
 .switch__input {
   position: absolute;
   width: 1px;
@@ -33,7 +30,6 @@
   border: 0;
 }
 
-/* Track 40 × 24, thumb 16, 5px from the outer edge (1px border + 4px). */
 .switch__track {
   box-sizing: border-box;
   display: inline-flex;
@@ -71,7 +67,6 @@
   transform: translateX(14px);
 }
 
-/* Focus */
 .switch__input:focus-visible + .switch__track {
   box-shadow: 0 0 2px var(--spacing-3xs) var(--color-brand-sea-accent);
 }
@@ -93,7 +88,6 @@
   font-size: var(--font-size-sm);
 }
 
-/* Colors */
 .switch--eco {
   --switch-track-bg: var(--color-brand-eco-bg);
   --switch-border: var(--color-brand-eco-default);
@@ -136,7 +130,6 @@
   --switch-on: var(--color-feedback-info-strong);
 }
 
-/* Disabled: the track stays gray when on; only the thumb moves and darkens. */
 .switch--disabled {
   --switch-track-bg: var(--color-brand-neutral-200);
   --switch-border: var(--color-brand-neutral-500);

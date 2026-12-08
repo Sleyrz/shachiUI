@@ -1,7 +1,3 @@
-/*
- * No group design in Figma yet: label and message reuse the field label and
- * helper text styles from Input / Textarea.
- */
 .checkbox-group {
   --checkbox-group-label-fg: var(--color-text-primary);
   --checkbox-group-required-fg: var(--color-feedback-danger-strong);
@@ -47,7 +43,6 @@
   font-size: var(--font-size-sm);
 }
 
-/* Statuses */
 .checkbox-group--error {
   --checkbox-group-helper-fg: var(--color-feedback-danger-strong);
 }

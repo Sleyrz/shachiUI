@@ -8,16 +8,11 @@ export type BadgeVariant = 'outline' | 'solid' | 'ghost'
 export type BadgeColor = 'sea' | 'eco' | 'neutral' | 'success' | 'warning' | 'danger' | 'info'
 
 export type BadgeProps = Omit<HTMLAttributes<HTMLSpanElement>, 'color'> & {
-  /** outline: tinted fill with a colored border (default). solid: high emphasis. ghost: quiet, with a status dot. */
   variant?: BadgeVariant
   color?: BadgeColor
-  /** Leading icon: an icon name from the set, or any node. */
   icon?: IconName | ReactNode
-  /** Ghost only: colored status dot before the label. */
   dot?: boolean
-  /** Renders a close button; called when it is pressed. */
   onDismiss?: () => void
-  /** Accessible name of the close button. Defaults to "Remove <label>" for text labels. */
   dismissLabel?: string
   disabled?: boolean
   children: ReactNode
@@ -37,7 +32,6 @@ export function Badge({
 }: BadgeProps) {
   const isGhost = variant === 'ghost'
   const dismissible = Boolean(onDismiss)
-  // Outline and solid use 12px glyphs; ghost is a size up (16px).
   const glyph = isGhost ? 16 : 12
 
   const classes = [
@@ -73,7 +67,6 @@ export function Badge({
             dismissLabel ?? (typeof children === 'string' ? `Remove ${children}` : 'Remove')
           }
         >
-          {/* Same visual weight as the design: 1.33px stroke at both glyph sizes. */}
           <Icon name="x" size={glyph} strokeWidth={isGhost ? 2 : 8 / 3} />
         </button>
       )}

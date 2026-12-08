@@ -9,25 +9,17 @@ export type CheckboxGroupProps = Omit<
   HTMLAttributes<HTMLDivElement>,
   'onChange' | 'defaultValue'
 > & {
-  /** Group label (the question the options answer). */
   label: ReactNode
-  /** Shared `name` for the checkboxes; generated when omitted. */
   name?: string
-  /** Selected values (controlled). */
   value?: string[]
-  /** Initially selected values (uncontrolled). */
   defaultValue?: string[]
   onChange?: (value: string[], event: ChangeEvent<HTMLInputElement>) => void
-  /** Validation status for the whole group: colors every control and the message. */
   status?: CheckboxStatus
-  /** Text under the group: hint or validation message. */
   helperText?: ReactNode
-  /** Shows the asterisk. "Pick at least one" is up to your validation. */
   required?: boolean
   disabled?: boolean
   readOnly?: boolean
   orientation?: CheckboxGroupOrientation
-  /** `Checkbox` components. */
   children: ReactNode
 }
 

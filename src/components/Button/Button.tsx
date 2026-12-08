@@ -18,11 +18,8 @@ export type ButtonSize = 'small' | 'medium' | 'large'
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant
   size?: ButtonSize
-  /** Show an icon before the label. */
   withIcon?: boolean
-  /** Render only the icon (pass `aria-label` for accessibility). */
   onlyIcon?: boolean
-  /** Custom icon; defaults to the plus icon from the design. */
   icon?: ReactNode
 }
 

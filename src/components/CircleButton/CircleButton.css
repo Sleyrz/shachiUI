@@ -1,11 +1,3 @@
-/*
- * Button Circle (Figma node 207:7793).
- * Each color sets two palettes:
- *   --cb-*        soft palette used by Ghost and Outline
- *   --cb-solid-*  palette used by Solid
- * Each style then maps the palette onto its states.
- */
-
 .circle-button {
   --cb-bg: transparent;
   --cb-fg: currentColor;
@@ -24,7 +16,6 @@
   border-radius: var(--radius-full);
   background: var(--cb-bg);
   color: var(--cb-fg);
-  /* Border drawn inside, like Figma's INSIDE stroke, so size never changes. */
   box-shadow: inset 0 0 0 var(--cb-ring-width) var(--cb-ring);
   cursor: pointer;
   transition:
@@ -39,13 +30,11 @@
   height: 16px;
 }
 
-/* Focus: 2px ring with a 2px offset */
 .circle-button:focus-visible {
   outline: 2px solid var(--color-brand-sea-accent);
   outline-offset: 2px;
 }
 
-/* Sizes */
 .circle-button--small {
   width: 32px;
   height: 32px;
@@ -60,8 +49,6 @@
   width: 48px;
   height: 48px;
 }
-
-/* ---------- Color palettes ---------- */
 
 .circle-button--primary {
   --cb-accent: var(--color-brand-sea-default);
@@ -182,8 +169,6 @@
   --cb-solid-selected-ring: var(--color-feedback-success-tint);
 }
 
-/* ---------- Solid ---------- */
-
 .circle-button--solid {
   --cb-bg: var(--cb-solid-bg);
   --cb-fg: var(--cb-solid-fg);
@@ -208,8 +193,6 @@
   --cb-ring-width: 2px;
 }
 
-/* ---------- Ghost ---------- */
-
 .circle-button--ghost {
   --cb-fg: var(--cb-accent);
 }
@@ -224,7 +207,6 @@
   --cb-fg: var(--cb-on-strong-tint);
 }
 
-/* Selected indicator: 3px dot, top edge 8px above the bottom of the button */
 .circle-button--ghost[aria-pressed='true']:not(:disabled)::after {
   content: '';
   position: absolute;
@@ -236,8 +218,6 @@
   background: var(--cb-on-strong-tint);
   transform: translateX(-50%);
 }
-
-/* ---------- Outline ---------- */
 
 .circle-button--outline {
   --cb-fg: var(--cb-accent);
@@ -258,8 +238,6 @@
 .circle-button--outline[aria-pressed='true']:not(:disabled) {
   --cb-ring-width: 2px;
 }
-
-/* ---------- Disabled (same for every color) ---------- */
 
 .circle-button:disabled {
   --cb-fg: var(--color-brand-neutral-600);

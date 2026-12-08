@@ -46,7 +46,6 @@
   height: 16px;
 }
 
-/* Sizes */
 .button--small {
   height: 32px;
   padding: var(--spacing-xs);
@@ -68,7 +67,6 @@
   padding: 0;
 }
 
-/* Variants */
 .button--primary {
   --button-bg: var(--color-brand-sea-500);
   --button-fg: var(--color-text-default);
