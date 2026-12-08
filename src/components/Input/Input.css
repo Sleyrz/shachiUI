@@ -1,0 +1,108 @@
+.input {
+  --input-bg: var(--color-brand-sea-bg);
+  --input-border: var(--color-brand-sea-default);
+  --input-fg: var(--color-text-primary);
+  --input-helper-fg: var(--color-text-secondary);
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--spacing-xs);
+  width: 332px;
+  max-width: 100%;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: var(--font-weight-regular);
+  line-height: normal;
+}
+
+.input__label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2xs);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+}
+
+.input__required {
+  color: var(--color-feedback-danger-strong);
+}
+
+.input__control {
+  box-sizing: border-box;
+  width: 100%;
+  height: 55px;
+  margin: 0;
+  padding: var(--spacing-md);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-md);
+  background: var(--input-bg);
+  color: var(--input-fg);
+  font: inherit;
+  font-size: var(--font-size-base);
+  outline: none;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.input__control::placeholder {
+  color: var(--color-brand-neutral-800);
+  opacity: 1;
+}
+
+/* Hover (only for the neutral, editable field) */
+.input--default:not(.input--read-only):not(.input--disabled) .input__control:hover:not(:focus) {
+  --input-bg: var(--color-bg-surface);
+  --input-border: var(--color-brand-sea-dark);
+}
+
+/* Focus */
+.input__control:focus-visible,
+.input__control:focus {
+  box-shadow: 0 0 1px var(--color-brand-sea-accent);
+}
+
+.input__helper {
+  margin: 0;
+  color: var(--input-helper-fg);
+  font-size: var(--font-size-sm);
+}
+
+/* Statuses */
+.input--error {
+  --input-bg: var(--color-feedback-danger-tint);
+  --input-border: var(--color-feedback-danger-strong);
+  --input-helper-fg: var(--color-feedback-danger-strong);
+}
+
+.input--warning {
+  --input-bg: var(--color-feedback-warning-tint);
+  --input-border: var(--color-feedback-warning-text-on-tint);
+  --input-helper-fg: var(--color-feedback-warning-text-on-tint);
+}
+
+.input--success {
+  --input-bg: var(--color-feedback-success-tint);
+  --input-border: var(--color-feedback-success-strong);
+  --input-helper-fg: var(--color-feedback-success-strong);
+}
+
+.input--read-only {
+  --input-bg: var(--color-bg-surface);
+  --input-border: var(--color-brand-neutral-600);
+}
+
+.input--disabled {
+  --input-bg: var(--color-brand-neutral-200);
+  --input-border: var(--color-brand-neutral-500);
+  --input-fg: var(--color-brand-neutral-600);
+}
+
+.input--disabled .input__control {
+  cursor: not-allowed;
+}
+
+.input--disabled .input__control::placeholder {
+  color: var(--color-brand-neutral-600);
+}

@@ -1,0 +1,53 @@
+.spinner {
+  /* Per tone: arc color, track color and track opacity. */
+  --spinner-arc: var(--color-brand-sea-default);
+  --spinner-track: var(--color-brand-sea-bg);
+  --spinner-track-opacity: 0.35;
+
+  display: inline-flex;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.spinner svg {
+  display: block;
+  overflow: visible;
+}
+
+.spinner__track {
+  stroke: var(--spinner-track);
+  opacity: var(--spinner-track-opacity);
+}
+
+.spinner__arc {
+  stroke: var(--spinner-arc);
+  transform-origin: 50% 50%;
+  transform-box: view-box;
+  /* One turn = 1.2 s, linear. */
+  animation: spinner-turn 1.2s linear infinite;
+}
+
+.spinner--eco {
+  --spinner-arc: var(--color-brand-eco-default);
+  --spinner-track: var(--color-brand-eco-accent);
+  --spinner-track-opacity: 0.25;
+}
+
+.spinner--inverse {
+  --spinner-arc: var(--color-brand-neutral-0);
+  --spinner-track: var(--color-brand-neutral-0);
+  --spinner-track-opacity: 0.3;
+}
+
+@keyframes spinner-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Keep the loading signal, but turn more slowly. */
+@media (prefers-reduced-motion: reduce) {
+  .spinner__arc {
+    animation-duration: 3s;
+  }
+}

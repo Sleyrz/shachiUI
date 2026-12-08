@@ -1,0 +1,159 @@
+.switch {
+  /* Off: tinted track, colored thumb */
+  --switch-track-bg: var(--color-brand-sea-bg);
+  --switch-border: var(--color-brand-sea-default);
+  --switch-thumb: var(--color-brand-sea-dark);
+  /* On: solid track, white thumb */
+  --switch-on: var(--color-brand-sea-default);
+  --switch-thumb-on: var(--color-text-default);
+  --switch-label-fg: var(--color-text-primary);
+  --switch-helper-fg: var(--color-text-secondary);
+
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-3xs) 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: var(--font-weight-regular);
+  line-height: normal;
+  cursor: pointer;
+}
+
+/* Native input stays in the DOM for keyboard, forms and screen readers. */
+.switch__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Track 40 × 24, thumb 16, 5px from the outer edge (1px border + 4px). */
+.switch__track {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  width: 40px;
+  height: 24px;
+  padding: 0 4px;
+  border: 1px solid var(--switch-border);
+  border-radius: var(--radius-full);
+  background: var(--switch-track-bg);
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.switch__thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  background: var(--switch-thumb);
+  transition:
+    transform 150ms ease,
+    background-color 120ms ease;
+}
+
+.switch__input:checked + .switch__track {
+  --switch-track-bg: var(--switch-on);
+  --switch-border: var(--switch-on);
+  --switch-thumb: var(--switch-thumb-on);
+}
+
+.switch__input:checked + .switch__track .switch__thumb {
+  transform: translateX(14px);
+}
+
+/* Focus */
+.switch__input:focus-visible + .switch__track {
+  box-shadow: 0 0 2px var(--spacing-3xs) var(--color-brand-sea-accent);
+}
+
+.switch__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xs);
+  padding-top: var(--spacing-3xs);
+}
+
+.switch__label {
+  color: var(--switch-label-fg);
+  font-size: var(--font-size-base);
+}
+
+.switch__helper {
+  color: var(--switch-helper-fg);
+  font-size: var(--font-size-sm);
+}
+
+/* Colors */
+.switch--eco {
+  --switch-track-bg: var(--color-brand-eco-bg);
+  --switch-border: var(--color-brand-eco-default);
+  --switch-thumb: var(--color-brand-eco-default);
+  --switch-on: var(--color-brand-eco-default);
+}
+
+.switch--neutral {
+  --switch-track-bg: var(--color-bg-surface);
+  --switch-border: var(--color-brand-neutral-800);
+  --switch-thumb: var(--color-brand-neutral-800);
+  --switch-on: var(--color-brand-neutral-800);
+}
+
+.switch--success {
+  --switch-track-bg: var(--color-feedback-success-tint);
+  --switch-border: var(--color-feedback-success-strong);
+  --switch-thumb: var(--color-feedback-success-strong);
+  --switch-on: var(--color-feedback-success-strong);
+}
+
+.switch--warning {
+  --switch-track-bg: var(--color-feedback-warning-tint);
+  --switch-border: var(--color-feedback-warning-text-on-tint);
+  --switch-thumb: var(--color-feedback-warning-text-on-tint);
+  --switch-on: var(--color-feedback-warning-text-on-tint);
+}
+
+.switch--danger {
+  --switch-track-bg: var(--color-feedback-danger-tint);
+  --switch-border: var(--color-feedback-danger-strong);
+  --switch-thumb: var(--color-feedback-danger-strong);
+  --switch-on: var(--color-feedback-danger-strong);
+}
+
+.switch--info {
+  --switch-track-bg: var(--color-feedback-info-tint);
+  --switch-border: var(--color-feedback-info-strong);
+  --switch-thumb: var(--color-feedback-info-strong);
+  --switch-on: var(--color-feedback-info-strong);
+}
+
+/* Disabled: the track stays gray when on; only the thumb moves and darkens. */
+.switch--disabled {
+  --switch-track-bg: var(--color-brand-neutral-200);
+  --switch-border: var(--color-brand-neutral-500);
+  --switch-thumb: var(--color-brand-neutral-500);
+  --switch-on: var(--color-brand-neutral-200);
+  --switch-thumb-on: var(--color-brand-neutral-600);
+  --switch-label-fg: var(--color-text-secondary);
+  cursor: not-allowed;
+}
+
+.switch--disabled .switch__input:checked + .switch__track {
+  --switch-border: var(--color-brand-neutral-500);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch__track,
+  .switch__thumb {
+    transition: none;
+  }
+}

@@ -1,0 +1,140 @@
+.button {
+  --button-bg: var(--color-brand-neutral-400);
+  --button-fg: var(--color-text-primary);
+  --button-border: var(--color-brand-neutral-800);
+  --button-bg-hover: var(--color-brand-neutral-600);
+  --button-fg-hover: var(--color-text-default);
+  --button-border-hover: var(--color-brand-neutral-600);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  margin: 0;
+  border: 1px solid var(--button-border);
+  border-radius: var(--radius-sm);
+  background: var(--button-bg);
+  color: var(--button-fg);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: normal;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--button-bg-hover);
+  color: var(--button-fg-hover);
+  border-color: var(--button-border-hover);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-brand-sea-accent);
+  outline-offset: 2px;
+}
+
+.button__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+/* Sizes */
+.button--small {
+  height: 32px;
+  padding: var(--spacing-xs);
+}
+
+.button--medium {
+  height: 40px;
+  padding: var(--spacing-xs) var(--spacing-md);
+}
+
+.button--large {
+  height: 48px;
+  padding: var(--spacing-md);
+}
+
+.button--only-icon {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+}
+
+/* Variants */
+.button--primary {
+  --button-bg: var(--color-brand-sea-500);
+  --button-fg: var(--color-text-default);
+  --button-border: var(--color-brand-sea-500);
+  --button-bg-hover: var(--color-brand-sea-hover);
+  --button-fg-hover: var(--color-text-default);
+  --button-border-hover: var(--color-brand-sea-hover);
+}
+
+.button--secondary {
+  --button-bg: var(--color-brand-sea-bg);
+  --button-fg: var(--color-brand-sea-default);
+  --button-border: var(--color-brand-sea-default);
+  --button-bg-hover: var(--color-brand-sea-300);
+  --button-fg-hover: var(--color-brand-sea-dark);
+  --button-border-hover: var(--color-brand-sea-default);
+}
+
+.button--ghost {
+  --button-bg: var(--color-brand-neutral-0);
+  --button-fg: var(--color-brand-sea-default);
+  --button-border: var(--color-brand-sea-default);
+  --button-bg-hover: var(--color-brand-neutral-200);
+  --button-fg-hover: var(--color-brand-sea-default);
+  --button-border-hover: var(--color-brand-sea-default);
+}
+
+.button--warning {
+  --button-bg: var(--color-feedback-warning-tint);
+  --button-fg: var(--color-feedback-warning-text-on-tint);
+  --button-border: var(--color-feedback-warning-text-on-tint);
+  --button-bg-hover: var(--color-feedback-warning-hover);
+  --button-fg-hover: var(--color-brand-neutral-800);
+  --button-border-hover: var(--color-feedback-warning-text-on-tint);
+}
+
+.button--danger {
+  --button-bg: var(--color-feedback-danger-tint);
+  --button-fg: var(--color-feedback-danger-strong);
+  --button-border: var(--color-feedback-danger-strong);
+  --button-bg-hover: var(--color-feedback-danger-hover);
+  --button-fg-hover: var(--color-brand-neutral-800);
+  --button-border-hover: var(--color-feedback-danger-strong);
+}
+
+.button--info {
+  --button-bg: var(--color-feedback-info-tint);
+  --button-fg: var(--color-feedback-info-strong);
+  --button-border: var(--color-feedback-info-strong);
+  --button-bg-hover: var(--color-feedback-info-hover);
+  --button-fg-hover: var(--color-brand-sea-dark);
+  --button-border-hover: var(--color-feedback-info-strong);
+}
+
+.button--success {
+  --button-bg: var(--color-feedback-success-tint);
+  --button-fg: var(--color-feedback-success-strong);
+  --button-border: var(--color-feedback-success-strong);
+  --button-bg-hover: var(--color-feedback-success-hover);
+  --button-fg-hover: var(--color-brand-eco-dark);
+  --button-border-hover: var(--color-feedback-success-strong);
+}
+
+.button--disabled {
+  --button-bg: var(--color-brand-neutral-200);
+  --button-fg: var(--color-brand-neutral-400);
+  --button-border: var(--color-brand-neutral-200);
+  cursor: not-allowed;
+}
