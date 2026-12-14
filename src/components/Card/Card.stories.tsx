@@ -1,0 +1,89 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Button } from '../Button/Button'
+import { Card, type CardProps } from './Card'
+
+const footer = (
+  <>
+    <Button variant="ghost" size="small">
+      Edit
+    </Button>
+    <Button variant="primary" size="small">
+      Open map
+    </Button>
+  </>
+)
+
+const base: CardProps = {
+  title: 'Saved routes',
+  subtitle: '3 routes · today',
+  icon: 'list-details',
+  label: 'New',
+  defaultFavorite: false,
+  children: 'Your car-free routes to the beach, ready to open on the map.',
+  footer,
+}
+
+const meta = {
+  title: 'Components/Card',
+  component: Card,
+  parameters: {
+    layout: 'padded',
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/jfdFFhtEQ8Ol23O2I1pR3x/Shachi-UI?node-id=129-3505',
+    },
+  },
+  args: { ...base, style: { width: 320 } },
+  argTypes: {
+    icon: { control: 'select', options: [undefined, 'list-details', 'map-2', 'bike-route', 'beach'] },
+    footer: { table: { disable: true } },
+  },
+} satisfies Meta<typeof Card>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {}
+
+export const Collapsible: Story = {
+  args: { collapsible: true },
+}
+
+export const CollapsibleExpanded: Story = {
+  args: { collapsible: true, defaultExpanded: true },
+}
+
+export const Minimal: Story = {
+  args: { subtitle: undefined, label: undefined, icon: undefined, showFavorite: false, defaultFavorite: undefined, footer: undefined },
+}
+
+/** Hover and focus are pinned with inline overrides, so every state shows at once. */
+const previewCss =
+  '.card-preview--hover .card__header{background:var(--color-brand-sea-bg)}' +
+  '.card-preview--hover .card__icon{background:var(--color-bg-card)}' +
+  '.card-preview--hover .card__subtitle{color:var(--color-brand-neutral-800)}' +
+  '.card-preview--focus .card__header{box-shadow:inset 0 0 0 2px var(--color-brand-sea-light)}'
+
+export const AllStates: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 24, fontFamily: 'Inter, system-ui, sans-serif' }}>
+      <style>{previewCss}</style>
+      <div style={{ display: 'grid', gap: 8 }}>
+        <span style={{ fontSize: 12, color: 'var(--color-text-secondary)' }}>Not collapsible</span>
+        <Card {...base} style={{ width: 320 }} />
+      </div>
+      {[false, true].map((expanded) => (
+        <div key={String(expanded)} style={{ display: 'grid', gap: 8 }}>
+          <span style={{ fontSize: 12, color: 'var(--color-text-secondary)' }}>
+            Collapsible, {expanded ? 'expanded' : 'collapsed'}: rest, hover, focus
+          </span>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'start' }}>
+            {['', 'card-preview--hover', 'card-preview--focus'].map((state) => (
+              <Card key={state} {...base} collapsible expanded={expanded} className={state || undefined} style={{ width: 320 }} />
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  ),
+}
