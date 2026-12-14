@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, within } from 'storybook/test'
 import { Icon, type IconSize } from './Icon'
 import { iconCategories, type IconName } from './icons'
 
@@ -86,4 +87,13 @@ export const Sizes: Story = {
       ))}
     </div>
   ),
+}
+
+/** With `title` the icon is an image with a name; without it, it is hidden from assistive tech. */
+export const WithTitle: Story = {
+  args: { title: 'Home', size: 20 },
+  play: async ({ canvasElement }) => {
+    const icon = within(canvasElement).getByRole('img', { name: 'Home' })
+    await expect(icon).toHaveAttribute('width', '20')
+  },
 }
