@@ -56,11 +56,11 @@
   --cb-strong-tint: var(--color-brand-sea-300);
   --cb-on-strong-tint: var(--color-brand-sea-dark);
 
-  --cb-solid-bg: var(--color-brand-sea-500);
+  --cb-solid-bg: var(--color-brand-sea-600);
   --cb-solid-fg: var(--color-brand-neutral-0);
-  --cb-solid-hover-bg: var(--color-brand-sea-hover);
+  --cb-solid-hover-bg: var(--color-brand-sea-default);
   --cb-solid-hover-fg: var(--color-brand-neutral-0);
-  --cb-solid-pressed-bg: var(--color-brand-sea-default);
+  --cb-solid-pressed-bg: var(--color-brand-sea-dark);
   --cb-solid-pressed-fg: var(--color-brand-neutral-0);
   --cb-solid-pressed-ring: transparent;
   --cb-solid-selected-bg: var(--color-brand-sea-dark);
