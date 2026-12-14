@@ -1,0 +1,174 @@
+.popover-anchor {
+  /* Gap between the trigger and the arrow tip. */
+  --popover-offset: var(--spacing-2xs);
+  /* Arrow depth (9px) plus the gap. */
+  --popover-distance: calc(9px + var(--popover-offset));
+
+  position: relative;
+  display: inline-flex;
+}
+
+.popover {
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  width: 280px;
+  max-width: calc(100vw - 2 * var(--spacing-md));
+  padding: var(--spacing-sm) var(--spacing-md) var(--spacing-md);
+  border: 1px solid var(--color-brand-sea-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-card);
+  box-shadow:
+    0 2px 6px rgb(13 27 30 / 8%),
+    0 12px 24px rgb(13 27 30 / 12%);
+  color: var(--color-text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: normal;
+  text-align: left;
+  outline: none;
+}
+
+/* Placement: the card sits on one side of the trigger, centred on it. */
+.popover--top {
+  bottom: calc(100% + var(--popover-distance));
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.popover--bottom {
+  top: calc(100% + var(--popover-distance));
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.popover--right {
+  top: 50%;
+  left: calc(100% + var(--popover-distance));
+  transform: translateY(-50%);
+}
+
+.popover--left {
+  top: 50%;
+  right: calc(100% + var(--popover-distance));
+  transform: translateY(-50%);
+}
+
+/* Arrow: overlaps the card border by 1px so the border opens where it joins. */
+.popover__arrow {
+  position: absolute;
+  overflow: visible;
+}
+
+.popover__arrow path {
+  fill: var(--color-bg-card);
+  stroke: var(--color-brand-sea-default);
+  stroke-width: 1px;
+}
+
+.popover--top .popover__arrow,
+.popover--bottom .popover__arrow {
+  left: 50%;
+  width: 16px;
+  height: 9px;
+  transform: translateX(-50%);
+}
+
+.popover--top .popover__arrow {
+  top: calc(100% - 1px);
+}
+
+.popover--bottom .popover__arrow {
+  bottom: calc(100% - 1px);
+}
+
+.popover--right .popover__arrow,
+.popover--left .popover__arrow {
+  top: 50%;
+  width: 9px;
+  height: 16px;
+  transform: translateY(-50%);
+}
+
+.popover--right .popover__arrow {
+  right: calc(100% - 1px);
+}
+
+.popover--left .popover__arrow {
+  left: calc(100% - 1px);
+}
+
+.popover__header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.popover__title {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  line-height: normal;
+}
+
+.popover__close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  outline: none;
+  transition: background-color 120ms ease;
+}
+
+.popover__close:hover {
+  background: var(--color-brand-sea-bg);
+}
+
+.popover__close:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-brand-sea-accent);
+}
+
+.popover__description {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.popover__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.popover__body + .popover__footer {
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--color-border-default);
+}
+
+/* Secondary action on the left, main action on the right. */
+.popover__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-xs);
+}
+
+/* A lone action stays on the right. */
+.popover__footer > :only-child {
+  margin-left: auto;
+}
