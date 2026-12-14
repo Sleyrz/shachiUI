@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { fn } from 'storybook/test'
+import { expect, fn, userEvent, within } from 'storybook/test'
 import { Checkbox } from '../Checkbox/Checkbox'
 import { CheckboxGroup, type CheckboxGroupProps } from './CheckboxGroup'
 
@@ -126,5 +126,54 @@ export const SelectAll: Story = {
         </div>
       </div>
     )
+  },
+}
+
+/* ---------- Interaction tests ---------- */
+
+/** Ticking and unticking boxes reports the whole new value. */
+export const TogglesValues: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('checkbox', { name: /Offers and discounts/ }))
+    await expect(args.onChange).toHaveBeenCalledWith(['orders', 'offers'], expect.anything())
+    await expect(canvas.getByRole('checkbox', { name: /Offers and discounts/ })).toBeChecked()
+
+    await userEvent.click(canvas.getByRole('checkbox', { name: /Order updates/ }))
+    await expect(args.onChange).toHaveBeenLastCalledWith(['offers'], expect.anything())
+    await expect(canvas.getByRole('checkbox', { name: /Order updates/ })).not.toBeChecked()
+  },
+}
+
+/** Controlled: the change is reported, but `value` decides. A box's own onChange runs too. */
+export const ControlledValue: Story = {
+  args: { value: ['news'] },
+  render: (args) => (
+    <CheckboxGroup {...args}>
+      <Checkbox value="orders" label="Order updates" onChange={args.onChange as never} />
+      <Checkbox value="news" label="Product news" />
+    </CheckboxGroup>
+  ),
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    const orders = canvas.getByRole('checkbox', { name: 'Order updates' })
+    await userEvent.click(orders)
+    await expect(args.onChange).toHaveBeenCalledWith(['news', 'orders'], expect.anything())
+    // Once from the group, once from the box's own handler.
+    await expect(args.onChange).toHaveBeenCalledTimes(2)
+    await expect(orders).not.toBeChecked()
+  },
+}
+
+/** A read-only group keeps its value. */
+export const ReadOnlyGroup: Story = {
+  args: { readOnly: true },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('checkbox', { name: /Order updates/ }))
+    await userEvent.click(canvas.getByRole('checkbox', { name: /Product news/ }))
+    await expect(canvas.getByRole('checkbox', { name: /Order updates/ })).toBeChecked()
+    await expect(canvas.getByRole('checkbox', { name: /Product news/ })).not.toBeChecked()
+    await expect(args.onChange).not.toHaveBeenCalled()
   },
 }
