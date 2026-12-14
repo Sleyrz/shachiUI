@@ -1,0 +1,189 @@
+/* The <dialog> is only a frame; the card is .dialog__panel, so a click on the
+   dialog element itself always means the backdrop. */
+.dialog {
+  box-sizing: border-box;
+  width: 440px;
+  max-width: calc(100vw - 2 * var(--spacing-md));
+  max-height: calc(100dvh - 2 * var(--spacing-md));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: normal;
+  overflow: visible;
+}
+
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--color-brand-neutral-950) 40%, transparent);
+}
+
+/* Rendered in place (modal={false}): no positioning, just the card. */
+.dialog--inline {
+  position: static;
+  display: block;
+  margin: 0;
+  max-height: none;
+}
+
+.dialog__panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  max-height: inherit;
+  padding: var(--spacing-lg);
+  border: 1px solid var(--color-brand-sea-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-card);
+  box-shadow:
+    0 2px 6px rgb(13 27 30 / 8%),
+    0 12px 24px rgb(13 27 30 / 12%);
+  overflow: auto;
+}
+
+.dialog__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.dialog__header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.dialog__title {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  line-height: normal;
+}
+
+.dialog__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--color-feedback-danger-tint);
+  color: var(--color-feedback-danger-strong);
+}
+
+.dialog__close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  outline: none;
+  transition: background-color 120ms ease;
+}
+
+.dialog__close:hover {
+  background: var(--color-brand-sea-bg);
+}
+
+.dialog__close:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-brand-sea-accent);
+}
+
+.dialog__description {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* Body: fields and other content, with a divider before the footer. */
+.dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Form fields fill the dialog width. */
+.dialog__body .form-field {
+  width: 100%;
+}
+
+.dialog__body + .dialog__footer {
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border-default);
+}
+
+.dialog__footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-xs);
+}
+
+/* Mobile: tighter padding, larger close target, stacked full-width actions
+   with the main action on top. */
+.dialog--mobile {
+  width: 343px;
+}
+
+.dialog--mobile .dialog__panel {
+  padding: var(--spacing-md);
+}
+
+.dialog--mobile .dialog__close {
+  width: 44px;
+  height: 44px;
+}
+
+.dialog--mobile .dialog__footer {
+  flex-direction: column-reverse;
+  align-items: stretch;
+}
+
+.dialog--mobile .dialog__footer > .button {
+  width: 100%;
+  height: 48px;
+  padding: var(--spacing-md);
+}
+
+/* --breakpoint-sm (480px); custom properties cannot be used in media queries. */
+@media (max-width: 479.98px) {
+  .dialog--auto {
+    width: 343px;
+  }
+
+  .dialog--auto .dialog__panel {
+    padding: var(--spacing-md);
+  }
+
+  .dialog--auto .dialog__close {
+    width: 44px;
+    height: 44px;
+  }
+
+  .dialog--auto .dialog__footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .dialog--auto .dialog__footer > .button {
+    width: 100%;
+    height: 48px;
+    padding: var(--spacing-md);
+  }
+}

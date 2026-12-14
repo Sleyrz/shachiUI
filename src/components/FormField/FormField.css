@@ -1,0 +1,236 @@
+.form-field {
+  --form-field-bg: var(--color-brand-sea-bg);
+  --form-field-border: var(--color-brand-sea-default);
+  --form-field-fg: var(--color-text-primary);
+  --form-field-placeholder: var(--color-brand-neutral-800);
+  --form-field-glyph: var(--color-text-secondary);
+  --form-field-label: var(--color-text-primary);
+  --form-field-required: var(--color-feedback-danger-strong);
+  --form-field-message: var(--color-text-secondary);
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--spacing-xs);
+  width: 328px;
+  max-width: 100%;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: var(--font-weight-regular);
+  line-height: normal;
+}
+
+/* Header */
+
+.form-field__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3xs);
+}
+
+.form-field__label-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.form-field__label {
+  display: flex;
+  flex: 1 0 0;
+  gap: var(--spacing-2xs);
+  min-width: 0;
+  color: var(--form-field-label);
+  font-size: var(--font-size-base);
+}
+
+.form-field__required {
+  color: var(--form-field-required);
+}
+
+.form-field__optional,
+.form-field__description {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.form-field__info {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  cursor: help;
+}
+
+/* Field */
+
+.form-field__field {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  height: 55px;
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--form-field-border);
+  border-radius: var(--radius-md);
+  background: var(--form-field-bg);
+  color: var(--form-field-fg);
+  overflow: hidden;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.form-field--multiline .form-field__field {
+  align-items: stretch;
+  height: auto;
+  min-height: 116px;
+  padding: 0;
+}
+
+.form-field__control {
+  flex: 1 0 0;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--font-size-base);
+  text-overflow: ellipsis;
+  outline: none;
+}
+
+.form-field__control::placeholder {
+  color: var(--form-field-placeholder);
+  opacity: 1;
+}
+
+textarea.form-field__control {
+  min-height: 114px;
+  padding: var(--spacing-md);
+  resize: vertical;
+}
+
+select.form-field__control {
+  appearance: none;
+  /* Room for the chevron, which is drawn over the select. */
+  margin-right: calc(-1 * (16px + var(--spacing-sm)));
+  padding-right: calc(16px + var(--spacing-sm));
+  cursor: pointer;
+}
+
+.form-field--empty select.form-field__control {
+  color: var(--form-field-placeholder);
+}
+
+select.form-field__control option {
+  color: var(--color-text-primary);
+}
+
+.form-field__leading,
+.form-field__chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--form-field-glyph);
+}
+
+.form-field__chevron {
+  pointer-events: none;
+}
+
+/* Message row */
+
+.form-field__message-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+}
+
+.form-field__status-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--form-field-message);
+}
+
+.form-field__message {
+  flex: 1 0 0;
+  min-width: 0;
+  margin: 0;
+  color: var(--form-field-message);
+}
+
+.form-field__counter {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+/* States */
+
+.form-field--default:not(.form-field--read-only):not(.form-field--disabled)
+  .form-field__field:hover:not(:focus-within) {
+  --form-field-bg: var(--color-bg-surface);
+  --form-field-border: var(--color-brand-sea-dark);
+}
+
+.form-field__field:focus-within {
+  box-shadow: 0 0 2px var(--spacing-3xs) var(--color-brand-sea-accent);
+}
+
+.form-field--error {
+  --form-field-bg: var(--color-feedback-danger-tint);
+  --form-field-border: var(--color-feedback-danger-strong);
+  --form-field-glyph: var(--color-feedback-danger-strong);
+  --form-field-message: var(--color-feedback-danger-strong);
+}
+
+.form-field--warning {
+  --form-field-bg: var(--color-feedback-warning-tint);
+  --form-field-border: var(--color-feedback-warning-text-on-tint);
+  --form-field-glyph: var(--color-feedback-warning-text-on-tint);
+  --form-field-message: var(--color-feedback-warning-text-on-tint);
+}
+
+.form-field--success {
+  --form-field-bg: var(--color-feedback-success-tint);
+  --form-field-border: var(--color-feedback-success-strong);
+  --form-field-glyph: var(--color-feedback-success-strong);
+  --form-field-message: var(--color-feedback-success-strong);
+}
+
+.form-field--read-only {
+  --form-field-bg: var(--color-bg-surface);
+  --form-field-border: var(--color-brand-neutral-600);
+}
+
+.form-field--read-only select.form-field__control {
+  cursor: default;
+}
+
+.form-field--disabled {
+  --form-field-bg: var(--color-brand-neutral-200);
+  --form-field-border: var(--color-brand-neutral-500);
+  --form-field-fg: var(--color-brand-neutral-600);
+  --form-field-placeholder: var(--color-brand-neutral-600);
+  --form-field-glyph: var(--color-brand-neutral-600);
+  --form-field-label: var(--color-text-secondary);
+  --form-field-required: var(--color-text-secondary);
+}
+
+.form-field--disabled .form-field__control {
+  /* Browsers fade disabled controls on their own; the tokens already do it. */
+  color: var(--form-field-fg);
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+  cursor: not-allowed;
+}
+
+.form-field--disabled textarea.form-field__control {
+  resize: none;
+}

@@ -1,0 +1,38 @@
+.date-picker__anchor {
+  position: relative;
+}
+
+.date-picker__trigger {
+  display: flex;
+  align-items: center;
+  /* Room for the calendar icon, which is drawn over the trigger. */
+  margin-right: calc(-1 * (16px + var(--spacing-sm)));
+  padding-right: calc(16px + var(--spacing-sm));
+  text-align: left;
+  cursor: pointer;
+}
+
+.date-picker__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.date-picker__value--placeholder {
+  color: var(--form-field-placeholder);
+}
+
+.form-field--read-only .date-picker__trigger {
+  cursor: default;
+}
+
+.date-picker--open .form-field__field {
+  box-shadow: 0 0 2px var(--spacing-3xs) var(--color-brand-sea-accent);
+}
+
+.date-picker__popover {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + var(--spacing-xs));
+  left: 0;
+}

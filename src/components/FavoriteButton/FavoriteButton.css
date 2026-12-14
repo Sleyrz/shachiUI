@@ -1,0 +1,14 @@
+/* A favourite is shown by the filled heart alone: no pressed tint or
+   selection dot from the ghost circle button. */
+.favorite-button.circle-button--ghost[aria-pressed='true']:not(:disabled) {
+  --cb-bg: transparent;
+  --cb-fg: var(--cb-accent);
+}
+
+.favorite-button.circle-button--ghost[aria-pressed='true']:not(:disabled):hover {
+  --cb-bg: var(--cb-tint);
+}
+
+.favorite-button.circle-button--ghost[aria-pressed='true']::after {
+  content: none;
+}
