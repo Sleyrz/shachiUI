@@ -99,8 +99,6 @@ export const Example: Story = {
   },
 }
 
-/* ---------- Interaction tests ---------- */
-
 const triggerOf = (root: HTMLElement) => within(root).getByRole('button', { name: /Travel date/ })
 
 const day = (root: HTMLElement, iso: string) => {
@@ -109,7 +107,6 @@ const day = (root: HTMLElement, iso: string) => {
   return button
 }
 
-/** A click opens the calendar on today; picking a day fills the field and closes it. */
 export const PicksDateWithMouse: Story = {
   args: { name: 'travel-date' },
   play: async ({ args, canvasElement }) => {
@@ -128,21 +125,18 @@ export const PicksDateWithMouse: Story = {
     await expect(trigger).toHaveTextContent('11 December 2026')
     await expect(canvasElement.querySelector('input[name="travel-date"]')).toHaveValue('2026-12-11')
 
-    // A second click on the trigger closes an open calendar.
     await userEvent.click(trigger)
     await userEvent.click(trigger)
     await expect(canvas.queryByRole('dialog')).not.toBeInTheDocument()
   },
 }
 
-/** ArrowDown opens, the arrows move, Enter picks, Esc closes and returns focus. */
 export const KeyboardFlow: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     const trigger = triggerOf(canvasElement)
     trigger.focus()
 
-    // Other keys on the trigger do nothing.
     await userEvent.keyboard('{ArrowUp}')
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
 
@@ -154,7 +148,6 @@ export const KeyboardFlow: Story = {
     await expect(args.onChange).toHaveBeenCalledWith(new Date(2026, 11, 6))
     await expect(trigger).toHaveFocus()
 
-    // Opens again on the chosen day.
     await userEvent.keyboard('{ArrowDown}')
     await waitFor(() => expect(day(canvasElement, '2026-12-06')).toHaveFocus())
     await userEvent.keyboard('{Escape}')
@@ -164,7 +157,6 @@ export const KeyboardFlow: Story = {
   },
 }
 
-/** Today picks today; Clear empties the field. */
 export const TodayAndClear: Story = {
   args: { defaultValue: new Date(2026, 11, 11), locale: 'pl-PL', todayLabel: 'Dzisiaj', clearLabel: 'Wyczyść' },
   play: async ({ args, canvasElement }) => {
@@ -183,7 +175,6 @@ export const TodayAndClear: Story = {
   },
 }
 
-/** Unavailable days do nothing; a press outside closes the calendar. */
 export const UnavailableAndOutsideClick: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
@@ -198,7 +189,6 @@ export const UnavailableAndOutsideClick: Story = {
   },
 }
 
-/** Read-only never opens, by click or key. */
 export const ReadOnlyDoesNotOpen: Story = {
   args: { readOnly: true, defaultValue: new Date(2026, 11, 11), defaultOpen: true },
   play: async ({ canvasElement }) => {
@@ -212,7 +202,6 @@ export const ReadOnlyDoesNotOpen: Story = {
   },
 }
 
-/** Controlled: the pick is reported, the field shows `value`, formatted by `formatDate`. */
 export const ControlledWithFormat: Story = {
   args: {
     value: new Date(2026, 11, 11),

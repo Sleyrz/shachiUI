@@ -129,9 +129,6 @@ export const SelectAll: Story = {
   },
 }
 
-/* ---------- Interaction tests ---------- */
-
-/** Ticking and unticking boxes reports the whole new value. */
 export const TogglesValues: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
@@ -145,7 +142,6 @@ export const TogglesValues: Story = {
   },
 }
 
-/** Controlled: the change is reported, but `value` decides. A box's own onChange runs too. */
 export const ControlledValue: Story = {
   args: { value: ['news'] },
   render: (args) => (
@@ -159,13 +155,11 @@ export const ControlledValue: Story = {
     const orders = canvas.getByRole('checkbox', { name: 'Order updates' })
     await userEvent.click(orders)
     await expect(args.onChange).toHaveBeenCalledWith(['news', 'orders'], expect.anything())
-    // Once from the group, once from the box's own handler.
     await expect(args.onChange).toHaveBeenCalledTimes(2)
     await expect(orders).not.toBeChecked()
   },
 }
 
-/** A read-only group keeps its value. */
 export const ReadOnlyGroup: Story = {
   args: { readOnly: true },
   play: async ({ args, canvasElement }) => {

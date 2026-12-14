@@ -89,9 +89,6 @@ export const AllStates: Story = {
   ),
 }
 
-/* ---------- Interaction tests ---------- */
-
-/** The header toggles the body and reports the new state. */
 export const TogglesExpanded: Story = {
   args: { collapsible: true, onExpandedChange: fn() },
   play: async ({ args, canvasElement }) => {
@@ -112,7 +109,6 @@ export const TogglesExpanded: Story = {
   },
 }
 
-/** Controlled: the click is reported, but `expanded` decides. */
 export const ControlledExpanded: Story = {
   args: { collapsible: true, expanded: false, onExpandedChange: fn(), children: undefined, footer: undefined },
   play: async ({ args, canvasElement }) => {
@@ -124,7 +120,6 @@ export const ControlledExpanded: Story = {
   },
 }
 
-/** The heart reports favourite changes. A custom icon node is shown as given. */
 export const FavoriteToggle: Story = {
   args: {
     defaultFavorite: undefined,

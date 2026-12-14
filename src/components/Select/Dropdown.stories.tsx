@@ -120,13 +120,10 @@ export const Example: Story = {
   },
 }
 
-/* ---------- Interaction tests ---------- */
-
 const saveRoute = fn()
 
 const item = (root: HTMLElement, name: string) => within(root).getByRole('menuitem', { name })
 
-/** ArrowDown, Enter and Space open on the first action, ArrowUp on the last. Esc returns focus. */
 export const OpensWithKeyboard: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
@@ -147,14 +144,12 @@ export const OpensWithKeyboard: Story = {
     await userEvent.keyboard('{Escape}')
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
 
-    // Other keys on the trigger do nothing.
     await userEvent.keyboard('a')
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
     await expect(args.onAction).not.toHaveBeenCalled()
   },
 }
 
-/** Arrows wrap, Home and End jump, typing moves to a matching action, Enter runs it. */
 export const KeyboardNavigation: Story = {
   play: async ({ args, canvasElement }) => {
     const trigger = within(canvasElement).getByRole('button', { name: 'Route options' })
@@ -166,7 +161,6 @@ export const KeyboardNavigation: Story = {
     await expect(item(canvasElement, 'Share')).toHaveFocus()
     await userEvent.keyboard('{ArrowDown}{ArrowDown}')
     await expect(item(canvasElement, 'Delete route')).toHaveFocus()
-    // Wraps from the last action to the first and back.
     await userEvent.keyboard('{ArrowDown}')
     await expect(item(canvasElement, 'Save route')).toHaveFocus()
     await userEvent.keyboard('{ArrowUp}')
@@ -176,10 +170,8 @@ export const KeyboardNavigation: Story = {
     await userEvent.keyboard('{End}')
     await expect(item(canvasElement, 'Delete route')).toHaveFocus()
 
-    // Typeahead: "c" finds Copy link.
     await userEvent.keyboard('c')
     await expect(item(canvasElement, 'Copy link')).toHaveFocus()
-    // Ctrl+letter is not typeahead.
     await userEvent.keyboard('{Control>}s{/Control}')
     await expect(item(canvasElement, 'Copy link')).toHaveFocus()
 
@@ -190,7 +182,6 @@ export const KeyboardNavigation: Story = {
   },
 }
 
-/** Several typed letters match the start of a longer label. */
 export const TypeaheadSeveralLetters: Story = {
   play: async ({ canvasElement }) => {
     const trigger = within(canvasElement).getByRole('button', { name: 'Route options' })
@@ -200,13 +191,11 @@ export const TypeaheadSeveralLetters: Story = {
 
     await userEvent.keyboard('sh')
     await expect(item(canvasElement, 'Share')).toHaveFocus()
-    // No action starts with "shx": focus stays.
     await userEvent.keyboard('x')
     await expect(item(canvasElement, 'Share')).toHaveFocus()
   },
 }
 
-/** Tab closes the menu and lets focus move on. */
 export const TabClosesMenu: Story = {
   play: async ({ args, canvasElement }) => {
     const trigger = within(canvasElement).getByRole('button', { name: 'Route options' })
@@ -221,7 +210,6 @@ export const TabClosesMenu: Story = {
   },
 }
 
-/** Clicks toggle the menu and run actions: the action's own onSelect first, then onAction. */
 export const ClickToSelect: Story = {
   args: {
     items: [{ id: 'save', label: 'Save route', icon: 'device-floppy', onSelect: saveRoute }, ...routeActions.slice(1)],
@@ -249,7 +237,6 @@ export const ClickToSelect: Story = {
   },
 }
 
-/** A press outside the dropdown closes it; a press inside does not. */
 export const ClickOutsideCloses: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
@@ -265,13 +252,11 @@ export const ClickOutsideCloses: Story = {
   },
 }
 
-/** A disabled action is skipped by the keyboard and cannot be clicked. */
 export const DisabledActionSkipped: Story = {
   args: WithDisabledAction.args,
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     const trigger = canvas.getByRole('button', { name: 'Route options' })
-    // defaultOpen: close first, then open again from the keyboard.
     await userEvent.click(trigger)
     trigger.focus()
     await userEvent.keyboard('{ArrowDown}')
@@ -288,7 +273,6 @@ export const DisabledActionSkipped: Story = {
   },
 }
 
-/** A disabled dropdown never opens. */
 export const DisabledIgnoresClicks: Story = {
   args: { disabled: true, defaultOpen: true },
   play: async ({ canvasElement }) => {

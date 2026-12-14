@@ -101,9 +101,6 @@ export const Playground: Story = {
   },
 }
 
-/* ---------- Interaction tests ---------- */
-
-/** Closes on its own after `duration`. */
 export const ClosesAfterTimeout: Story = {
   args: { ...examples.success, duration: 300 },
   play: async ({ args }) => {
@@ -112,10 +109,6 @@ export const ClosesAfterTimeout: Story = {
   },
 }
 
-/**
- * Two toasts with the same duration. The reference closes on time; the one under
- * the pointer or holding focus waits, and its timer restarts when it is left.
- */
 const referenceClosed = fn()
 
 const PausePair: Story['render'] = (args) => (
@@ -150,26 +143,22 @@ export const PausesOnFocus: Story = {
     const [toast] = canvas.getAllByRole('status')
 
     within(toast).getByRole('button', { name: 'View' }).focus()
-    // Focus moving inside the toast keeps it paused.
     await userEvent.tab()
     await expect(within(toast).getByRole('button', { name: 'Dismiss' })).toHaveFocus()
     await waitFor(() => expect(referenceClosed).toHaveBeenCalledWith('timeout'), { timeout: 2000 })
     await expect(args.onClose).not.toHaveBeenCalled()
 
-    // Focus leaving the toast restarts the timer.
     within(toast).getByRole('button', { name: 'Dismiss' }).blur()
     await waitFor(() => expect(args.onClose).toHaveBeenCalledWith('timeout'), { timeout: 2000 })
   },
 }
 
-/** Esc, the close button and the action each report what happened. */
 export const DismissActions: Story = {
   args: { onKeyDown: fn() },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
 
     canvas.getByRole('button', { name: 'View' }).focus()
-    // Other keys only reach the caller's onKeyDown.
     await userEvent.keyboard('a')
     await expect(args.onKeyDown).toHaveBeenCalled()
     await expect(args.onClose).not.toHaveBeenCalled()
@@ -185,7 +174,6 @@ export const DismissActions: Story = {
   },
 }
 
-/** Without onClose there is no close button and Esc does nothing. Custom icons replace the tone's. */
 export const WithoutOnClose: Story = {
   args: { onClose: undefined, icon: 'map-2', duration: 300 },
   play: async ({ canvasElement }) => {

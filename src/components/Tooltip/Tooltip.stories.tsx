@@ -114,14 +114,10 @@ export const AllPlacements: Story = {
   ),
 }
 
-/* ---------- Interaction tests ---------- */
-
 const copyButton = (root: HTMLElement) => within(root).getByRole('button', { name: 'Copy link' })
 
-/** Lets already-due timers run (they fire in the order they were set). */
 const nextTask = () => new Promise((resolve) => setTimeout(resolve, 0))
 
-/** The pointer rests on the trigger for `delay` ms, then the tooltip opens. Leaving closes it. */
 export const OpensOnHover: Story = {
   args: { delay: 50, onOpenChange: fn() },
   play: async ({ args, canvasElement }) => {
@@ -133,7 +129,6 @@ export const OpensOnHover: Story = {
     await expect(button).toHaveAttribute('aria-describedby', tooltip.id)
     await expect(args.onOpenChange).toHaveBeenCalledWith(true)
 
-    // Coming back during the close grace period keeps it open.
     await userEvent.unhover(button)
     await userEvent.hover(button)
     await nextTask()
@@ -146,7 +141,6 @@ export const OpensOnHover: Story = {
   },
 }
 
-/** Keyboard focus opens it at once; Esc and blur close it. */
 export const OpensOnKeyboardFocus: Story = {
   args: { onOpenChange: fn() },
   play: async ({ args, canvasElement }) => {
@@ -160,7 +154,6 @@ export const OpensOnKeyboardFocus: Story = {
     await userEvent.keyboard('{Escape}')
     await expect(canvas.queryByRole('tooltip')).not.toBeInTheDocument()
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(false)
-    // Esc on a closed tooltip does nothing more.
     await userEvent.keyboard('{Escape}')
     await expect(args.onOpenChange).toHaveBeenCalledTimes(2)
 
@@ -172,7 +165,6 @@ export const OpensOnKeyboardFocus: Story = {
   },
 }
 
-/** A touch on the trigger never opens it; a mouse does. */
 export const IgnoresTouch: Story = {
   args: { delay: 0, onOpenChange: fn() },
   play: async ({ args, canvasElement }) => {
@@ -187,7 +179,6 @@ export const IgnoresTouch: Story = {
   },
 }
 
-/** `disabled` never opens, by hover or focus. */
 export const DisabledNeverOpens: Story = {
   args: { disabled: true, delay: 0, defaultOpen: true, onOpenChange: fn() },
   play: async ({ args, canvasElement }) => {
@@ -202,7 +193,6 @@ export const DisabledNeverOpens: Story = {
   },
 }
 
-/** Controlled: requests to close are reported, but `open` decides. */
 export const Controlled: Story = {
   args: { open: true, onOpenChange: fn() },
   play: async ({ args, canvasElement }) => {

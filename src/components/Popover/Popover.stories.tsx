@@ -136,9 +136,6 @@ export const AllPlacements: Story = {
   },
 }
 
-/* ---------- Interaction tests ---------- */
-
-/** Uncontrolled popover with a trigger, plus another button to press outside. */
 const interactive: Story = {
   args: {
     onOpenChange: fn(),
@@ -163,7 +160,6 @@ const interactive: Story = {
 
 const triggerOf = (root: HTMLElement) => within(root).getByRole('button', { name: 'Map layers' })
 
-/** The trigger opens it and moves focus to the card; a second press closes it. */
 export const TogglesWithTrigger: Story = {
   ...interactive,
   play: async ({ args, canvasElement }) => {
@@ -184,7 +180,6 @@ export const TogglesWithTrigger: Story = {
   },
 }
 
-/** A press outside closes it. Focus returns to the trigger unless the press focused something else. */
 export const ClosesOnOutsideClick: Story = {
   ...interactive,
   play: async ({ args, canvasElement }) => {
@@ -192,7 +187,6 @@ export const ClosesOnOutsideClick: Story = {
     const trigger = triggerOf(canvasElement)
 
     await userEvent.click(trigger)
-    // A press inside the card keeps it open.
     await userEvent.click(canvas.getByText('Choose what the map shows.'))
     await expect(canvas.getByRole('dialog')).toBeInTheDocument()
 
@@ -205,31 +199,26 @@ export const ClosesOnOutsideClick: Story = {
     const elsewhere = canvas.getByRole('button', { name: 'Elsewhere' })
     await userEvent.click(elsewhere)
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(false, 'outside')
-    // Give the focus check its turn, then make sure it left focus where the press put it.
     await new Promise((resolve) => setTimeout(resolve, 0))
     await expect(elsewhere).toHaveFocus()
   },
 }
 
-/** Esc closes it and returns focus to the trigger. */
 export const ClosesOnEscape: Story = {
   ...interactive,
   play: async ({ args, canvasElement }) => {
     const trigger = triggerOf(canvasElement)
     await userEvent.click(trigger)
-    // Esc on the switches inside the card bubbles up to the popover.
     await userEvent.tab()
     await userEvent.keyboard('{Escape}')
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(false, 'escape')
     await expect(trigger).toHaveFocus()
 
-    // Esc with the popover closed is left alone.
     await userEvent.keyboard('{Escape}')
     await expect(args.onOpenChange).toHaveBeenCalledTimes(2)
   },
 }
 
-/** The secondary button cancels, the close button closes, and the main action calls onConfirm. */
 export const CancelAndCloseButtons: Story = {
   ...interactive,
   play: async ({ args, canvasElement }) => {
@@ -252,7 +241,6 @@ export const CancelAndCloseButtons: Story = {
   },
 }
 
-/** Danger tone focuses Cancel on open; a custom onSecondary replaces the default close. */
 export const DangerFocusesCancel: Story = {
   ...interactive,
   args: { ...interactive.args, ...confirm, onSecondary: fn() },
@@ -269,7 +257,6 @@ export const DangerFocusesCancel: Story = {
   },
 }
 
-/** Controlled: requests to close are reported, but `open` decides. */
 export const Controlled: Story = {
   ...interactive,
   args: { ...interactive.args, open: true },

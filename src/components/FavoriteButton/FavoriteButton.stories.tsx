@@ -34,9 +34,6 @@ export const BothStates: Story = {
   ),
 }
 
-/* ---------- Interaction tests ---------- */
-
-/** A click toggles the heart and reports the new state. */
 export const TogglesOnClick: Story = {
   args: { onClick: fn() },
   play: async ({ args, canvasElement }) => {
@@ -54,7 +51,6 @@ export const TogglesOnClick: Story = {
   },
 }
 
-/** `event.preventDefault()` in onClick cancels the toggle. */
 export const PreventDefaultBlocksToggle: Story = {
   args: { onClick: fn((event) => event.preventDefault()) },
   play: async ({ args, canvasElement }) => {
@@ -66,7 +62,6 @@ export const PreventDefaultBlocksToggle: Story = {
   },
 }
 
-/** Controlled: the click is reported, but the state follows the `favorite` prop. */
 export const Controlled: Story = {
   args: { favorite: true },
   play: async ({ args, canvasElement }) => {

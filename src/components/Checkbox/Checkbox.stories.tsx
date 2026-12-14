@@ -103,9 +103,6 @@ export const AllStates: Story = {
   ),
 }
 
-/* ---------- Interaction tests ---------- */
-
-/** A click on the label toggles the box. */
 export const TogglesOnClick: Story = {
   play: async ({ args, canvasElement }) => {
     const box = within(canvasElement).getByRole('checkbox', { name: /Email me order updates/ })
@@ -118,7 +115,6 @@ export const TogglesOnClick: Story = {
   },
 }
 
-/** Read-only keeps its state; the caller's onClick still runs. */
 export const ReadOnlyBlocksClick: Story = {
   args: { readOnly: true, defaultChecked: true, onClick: fn() },
   play: async ({ args, canvasElement }) => {
@@ -131,7 +127,6 @@ export const ReadOnlyBlocksClick: Story = {
   },
 }
 
-/** `indeterminate` is set on the DOM element. */
 export const IndeterminateState: Story = {
   args: { indeterminate: true },
   play: async ({ canvasElement }) => {

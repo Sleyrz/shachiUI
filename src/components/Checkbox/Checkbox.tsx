@@ -45,8 +45,6 @@ export function Checkbox({
   const status = ownStatus ?? group?.status ?? 'default'
   const disabled = ownDisabled || group?.disabled
   const readOnly = ownReadOnly || group?.readOnly
-  // React derives a checkbox's onChange from the click event, so preventDefault in
-  // handleClick does not stop it: a read-only box ignores the change here.
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     if (readOnly) return
     group?.onToggle(String(value), event.target.checked, event)

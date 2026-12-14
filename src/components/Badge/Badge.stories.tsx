@@ -138,9 +138,6 @@ export const Examples: Story = {
   },
 }
 
-/* ---------- Interaction tests ---------- */
-
-/** The remove button calls onDismiss and is named after the text. */
 export const DismissOnClick: Story = {
   args: { icon: 'map-pin', children: 'Gdańsk', onDismiss: fn() },
   play: async ({ args, canvasElement }) => {
@@ -149,7 +146,6 @@ export const DismissOnClick: Story = {
   },
 }
 
-/** Ghost with a dot, a custom icon node and non-text content gets the generic remove label. */
 export const GhostDotWithNodes: Story = {
   args: {
     variant: 'ghost',

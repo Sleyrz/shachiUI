@@ -103,9 +103,6 @@ export const Controlled: Story = {
   },
 }
 
-/* ---------- Interaction tests ---------- */
-
-/** Picking another option reports its value. */
 export const ChangesValue: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
@@ -117,7 +114,6 @@ export const ChangesValue: Story = {
   },
 }
 
-/** Controlled: the change is reported, but `value` decides. A radio's own onChange runs too. */
 export const ControlledValue: Story = {
   args: { value: 'pickup' },
   render: (args) => (
@@ -135,7 +131,6 @@ export const ControlledValue: Story = {
   },
 }
 
-/** A read-only group keeps its value. */
 export const ReadOnlyGroup: Story = {
   args: { readOnly: true },
   play: async ({ args, canvasElement }) => {

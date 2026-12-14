@@ -219,9 +219,6 @@ export const Example: Story = {
   },
 }
 
-/* ---------- Interaction tests ---------- */
-
-/** Typing reports each change and updates the counter. */
 export const TypingUpdatesCounter: Story = {
   args: { maxLength: 20, showCounter: true, leadingIcon: 'user' },
   play: async ({ args, canvasElement }) => {
@@ -235,7 +232,6 @@ export const TypingUpdatesCounter: Story = {
   },
 }
 
-/** Controlled: changes are reported, the field shows `value`. */
 export const ControlledText: Story = {
   args: { value: 'Anna', maxLength: 20, showCounter: true },
   play: async ({ args, canvasElement }) => {
@@ -248,7 +244,6 @@ export const ControlledText: Story = {
   },
 }
 
-/** A read-only text field cannot be edited. */
 export const ReadOnlyBlocksTyping: Story = {
   args: { readOnly: true, defaultValue: 'Anna Nowak' },
   play: async ({ args, canvasElement }) => {
@@ -259,7 +254,6 @@ export const ReadOnlyBlocksTyping: Story = {
   },
 }
 
-/** Picking an option reports it and drops the empty style. */
 export const SelectChanges: Story = {
   args: { control: 'select', defaultValue: '', children: ticketOptions } as Story['args'],
   play: async ({ args, canvasElement }) => {
@@ -272,7 +266,6 @@ export const SelectChanges: Story = {
   },
 }
 
-/** A read-only select blocks the pointer and keys other than Tab, and stays focusable. */
 export const ReadOnlySelect: Story = {
   args: { control: 'select', readOnly: true, defaultValue: 'Anna Nowak', children: ticketOptions } as Story['args'],
   play: async ({ canvasElement }) => {

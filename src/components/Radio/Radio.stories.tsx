@@ -95,9 +95,6 @@ export const AllStates: Story = {
   ),
 }
 
-/* ---------- Interaction tests ---------- */
-
-/** A click on the label selects the radio. */
 export const SelectsOnClick: Story = {
   play: async ({ args, canvasElement }) => {
     const radio = within(canvasElement).getByRole('radio')
@@ -107,7 +104,6 @@ export const SelectsOnClick: Story = {
   },
 }
 
-/** Read-only stays unselected; the caller's onClick still runs. */
 export const ReadOnlyBlocksClick: Story = {
   args: { readOnly: true, onClick: fn() },
   play: async ({ args, canvasElement }) => {

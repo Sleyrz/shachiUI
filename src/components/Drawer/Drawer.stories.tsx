@@ -179,9 +179,6 @@ export const AllVariants: Story = {
   },
 }
 
-/* ---------- Interaction tests ---------- */
-
-/** Opens from a button; every dismissal goes to `args.onClose` and closes it. */
 const interactive: Story = {
   args: { onClose: fn(), onConfirm: fn(), onSecondary: fn() },
   render: function Render({ onClose, ...args }) {
@@ -213,7 +210,6 @@ const openDrawer = async (root: HTMLElement) => {
   return dialog
 }
 
-/** A click on the backdrop closes it; a click on the panel does not. */
 export const ClosesOnBackdropClick: Story = {
   ...interactive,
   play: async ({ args, canvasElement }) => {
@@ -222,7 +218,6 @@ export const ClosesOnBackdropClick: Story = {
     await userEvent.click(within(dialog).getByRole('heading', { name: 'Filter stops' }))
     await expect(args.onClose).not.toHaveBeenCalled()
 
-    // The <dialog> element itself is the backdrop; its panel fills only part of it.
     await userEvent.click(dialog)
     await expect(args.onClose).toHaveBeenCalledWith('backdrop')
     await waitFor(() => expect(dialog.open).toBe(false))
@@ -241,13 +236,11 @@ export const BackdropClickDisabled: Story = {
   },
 }
 
-/** Esc fires the dialog's `cancel` event; the drawer reports it and waits for the parent. */
 export const ClosesOnEscape: Story = {
   ...interactive,
   args: { ...interactive.args, onCancel: fn() },
   play: async ({ args, canvasElement }) => {
     const dialog = await openDrawer(canvasElement)
-    // Synthetic key presses do not trigger the browser's own Esc handling, so send its event.
     const cancel = new Event('cancel', { cancelable: true })
     dialog.dispatchEvent(cancel)
     await expect(cancel.defaultPrevented).toBe(true)
@@ -257,7 +250,6 @@ export const ClosesOnEscape: Story = {
   },
 }
 
-/** The close button dismisses; the footer buttons call their own handlers. */
 export const CloseButtonAndActions: Story = {
   ...interactive,
   play: async ({ args, canvasElement }) => {
@@ -274,7 +266,6 @@ export const CloseButtonAndActions: Story = {
   },
 }
 
-/** Dragging the sheet's handle down past 80 px closes it; a shorter drag snaps back. */
 export const DragToClose: Story = {
   ...interactive,
   args: { ...interactive.args, layout: 'sheet' },
@@ -282,10 +273,8 @@ export const DragToClose: Story = {
     const dialog = await openDrawer(canvasElement)
     const handle = dialog.querySelector<HTMLElement>('.drawer__handle-area')!
     const panel = dialog.querySelector<HTMLElement>('.drawer__panel')!
-    // One user-event instance, so a press in one call is still held in the next.
     const user = userEvent.setup()
 
-    // A short drag: the panel follows the pointer, then snaps back.
     await user.pointer([
       { keys: '[MouseLeft>]', target: handle, coords: { clientX: 10, clientY: 100 } },
       { target: handle, coords: { clientX: 10, clientY: 140 } },
@@ -296,7 +285,6 @@ export const DragToClose: Story = {
     await expect(dialog).not.toHaveClass('drawer--dragging')
     await expect(args.onClose).not.toHaveBeenCalled()
 
-    // The right button does not drag.
     await user.pointer([
       { keys: '[MouseRight>]', target: handle, coords: { clientX: 10, clientY: 100 } },
       { target: handle, coords: { clientX: 10, clientY: 300 } },
@@ -304,7 +292,6 @@ export const DragToClose: Story = {
     ])
     await expect(args.onClose).not.toHaveBeenCalled()
 
-    // A cancelled drag snaps back even past the threshold.
     await user.pointer([
       { keys: '[MouseLeft>]', target: handle, coords: { clientX: 10, clientY: 100 } },
       { target: handle, coords: { clientX: 10, clientY: 300 } },
@@ -314,7 +301,6 @@ export const DragToClose: Story = {
     await user.pointer({ keys: '[/MouseLeft]', target: handle, coords: { clientX: 10, clientY: 300 } })
     await expect(args.onClose).not.toHaveBeenCalled()
 
-    // A long drag closes it.
     await user.pointer([
       { keys: '[MouseLeft>]', target: handle, coords: { clientX: 10, clientY: 100 } },
       { target: handle, coords: { clientX: 10, clientY: 200 } },

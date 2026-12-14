@@ -111,11 +111,8 @@ export const AllLayouts: Story = {
   ),
 }
 
-/* ---------- Interaction tests ---------- */
-
 const openHome = fn((e: { preventDefault: () => void }) => e.preventDefault())
 
-/** "…" reveals the hidden levels. Links call their own onClick. */
 export const ExpandsCollapsedPath: Story = {
   args: {
     layout: 'collapsed',
@@ -137,7 +134,6 @@ export const ExpandsCollapsedPath: Story = {
   },
 }
 
-/** One hidden level uses the singular label. */
 export const SingleHiddenLevel: Story = {
   args: { layout: 'collapsed', items: path, itemsAfterCollapse: 2 },
   play: async ({ canvasElement }) => {

@@ -103,8 +103,6 @@ export const DayCellStates: Story = {
   ),
 }
 
-/* ---------- Interaction tests ---------- */
-
 const day = (root: HTMLElement, iso: string) => {
   const button = root.querySelector<HTMLButtonElement>(`[data-date="${iso}"]`)
   if (!button) throw new Error(`No day ${iso} in the grid`)
@@ -116,12 +114,10 @@ const expectFocusedDay = async (root: HTMLElement, iso: string) => {
   await expect(day(root, iso)).toHaveAttribute('tabindex', '0')
 }
 
-/** Arrows move by day and week, Home/End to the week's ends, PageUp/PageDown by month (Shift: year). */
 export const KeyboardGridNavigation: Story = {
   args: { autoFocus: true, min: undefined, onEscape: fn() },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
-    // autoFocus puts focus on the selected day.
     await expectFocusedDay(canvasElement, '2026-12-11')
 
     await userEvent.keyboard('{ArrowRight}')
@@ -132,7 +128,6 @@ export const KeyboardGridNavigation: Story = {
     await expectFocusedDay(canvasElement, '2026-12-18')
     await userEvent.keyboard('{ArrowUp}')
     await expectFocusedDay(canvasElement, '2026-12-11')
-    // Weeks start on Monday.
     await userEvent.keyboard('{Home}')
     await expectFocusedDay(canvasElement, '2026-12-07')
     await userEvent.keyboard('{End}')
@@ -149,11 +144,9 @@ export const KeyboardGridNavigation: Story = {
     await userEvent.keyboard('{Shift>}{PageUp}{/Shift}')
     await expectFocusedDay(canvasElement, '2026-12-13')
 
-    // Other keys are left alone.
     await userEvent.keyboard('a')
     await expectFocusedDay(canvasElement, '2026-12-13')
 
-    // Moving past the end of the month turns the page.
     await userEvent.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}')
     await expectFocusedDay(canvasElement, '2027-01-03')
     await expect(canvas.getByRole('heading')).toHaveTextContent('January 2027')
@@ -166,7 +159,6 @@ export const KeyboardGridNavigation: Story = {
   },
 }
 
-/** Adding a month to 31 January clamps to the last day of February. */
 export const PageDownClampsDay: Story = {
   args: { autoFocus: true, value: new Date(2027, 0, 31), min: undefined, onKeyDown: fn() },
   play: async ({ args, canvasElement }) => {
@@ -175,13 +167,11 @@ export const PageDownClampsDay: Story = {
     await expectFocusedDay(canvasElement, '2027-02-28')
     await expect(within(canvasElement).getByRole('heading')).toHaveTextContent('February 2027')
     await expect(args.onKeyDown).toHaveBeenCalled()
-    // Without onEscape, Esc does nothing.
     await userEvent.keyboard('{Escape}')
     await expectFocusedDay(canvasElement, '2027-02-28')
   },
 }
 
-/** The arrow buttons change the month. */
 export const MonthButtons: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -190,7 +180,6 @@ export const MonthButtons: Story = {
 
     await userEvent.click(canvas.getByRole('button', { name: 'Next month' }))
     await expect(heading).toHaveTextContent('January 2027')
-    // The tab stop follows into the new month.
     await expect(day(canvasElement, '2027-01-11')).toHaveAttribute('tabindex', '0')
 
     await userEvent.click(canvas.getByRole('button', { name: 'Previous month' }))
@@ -200,7 +189,6 @@ export const MonthButtons: Story = {
   },
 }
 
-/** Clicks pick days, also from the next month; unavailable days are skipped. Today and Clear work. */
 export const SelectsDates: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
@@ -208,13 +196,11 @@ export const SelectsDates: Story = {
     await userEvent.click(day(canvasElement, '2026-12-20'))
     await expect(args.onChange).toHaveBeenCalledWith(new Date(2026, 11, 20))
 
-    // Before `min`: shown as unavailable and cannot be picked.
     const past = day(canvasElement, '2026-12-03')
     await expect(past).toHaveAttribute('aria-disabled', 'true')
     await userEvent.click(past)
     await expect(args.onChange).toHaveBeenCalledTimes(1)
 
-    // A day of the next month, shown at the end of the grid, turns the page.
     await userEvent.click(day(canvasElement, '2027-01-02'))
     await expect(args.onChange).toHaveBeenLastCalledWith(new Date(2027, 0, 2))
     await expect(canvas.getByRole('heading')).toHaveTextContent('January 2027')
@@ -228,7 +214,6 @@ export const SelectsDates: Story = {
   },
 }
 
-/** When today is unavailable the Today button is disabled. Weekend days cannot be picked. */
 export const TodayUnavailable: Story = {
   args: Weekends.args,
   play: async ({ args, canvasElement }) => {
@@ -241,7 +226,6 @@ export const TodayUnavailable: Story = {
   },
 }
 
-/** `max` blocks later days; with no value or today in view the first of the month is the tab stop. */
 export const MaxAndTabStop: Story = {
   args: { value: null, min: undefined, max: new Date(2026, 11, 20), defaultMonth: new Date(2027, 1, 1) },
   play: async ({ args, canvasElement }) => {

@@ -139,9 +139,6 @@ export const AllVariants: Story = {
   },
 }
 
-/* ---------- Interaction tests ---------- */
-
-/** Opens from a button; every dismissal goes to `args.onClose` and closes it. */
 const interactive: Story = {
   args: { onClose: fn(), onConfirm: fn() },
   render: function Render({ onClose, ...args }) {
@@ -171,7 +168,6 @@ const openDialog = async (root: HTMLElement) => {
   return dialog
 }
 
-/** A click on the backdrop closes it; a click on the content does not. */
 export const ClosesOnBackdropClick: Story = {
   ...interactive,
   args: { ...interactive.args, onClick: fn() },
@@ -181,20 +177,17 @@ export const ClosesOnBackdropClick: Story = {
     await expect(args.onClick).toHaveBeenCalledTimes(1)
     await expect(args.onClose).not.toHaveBeenCalled()
 
-    // The <dialog> element itself is the backdrop; the panel sits inside it.
     await userEvent.click(dialog)
     await expect(args.onClose).toHaveBeenCalledWith('backdrop')
     await waitFor(() => expect(dialog.open).toBe(false))
   },
 }
 
-/** Esc fires the dialog's `cancel` event; the dialog reports it and waits for the parent. */
 export const ClosesOnEscape: Story = {
   ...interactive,
   args: { ...interactive.args, onCancel: fn() },
   play: async ({ args, canvasElement }) => {
     const dialog = await openDialog(canvasElement)
-    // Synthetic key presses do not trigger the browser's own Esc handling, so send its event.
     const cancel = new Event('cancel', { cancelable: true })
     dialog.dispatchEvent(cancel)
     await expect(cancel.defaultPrevented).toBe(true)
@@ -204,7 +197,6 @@ export const ClosesOnEscape: Story = {
   },
 }
 
-/** Cancel and Close report their own reasons; the main action calls onConfirm. */
 export const FooterButtons: Story = {
   ...interactive,
   play: async ({ args, canvasElement }) => {
@@ -223,7 +215,6 @@ export const FooterButtons: Story = {
   },
 }
 
-/** Danger: an alert dialog that focuses Cancel and ignores backdrop clicks by default. */
 export const DangerAutofocus: Story = {
   ...interactive,
   args: { ...interactive.args, ...content.danger },

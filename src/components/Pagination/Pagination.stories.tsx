@@ -157,11 +157,8 @@ export const AllLayouts: Story = {
   ),
 }
 
-/* ---------- Interaction tests ---------- */
-
 const page = (root: HTMLElement, n: number) => within(root).getByRole('button', { name: `Page ${n}` })
 
-/** Previous, Next and page numbers report the page to go to. The current page does nothing. */
 export const NavigatesPages: Story = {
   args: { layout: 'full', onPageChange: fn() },
   play: async ({ args, canvasElement }) => {
@@ -184,7 +181,6 @@ export const NavigatesPages: Story = {
   },
 }
 
-/** At the first and last page the matching arrow is disabled and does nothing. */
 export const StopsAtBoundaries: Story = {
   args: { layout: 'full', page: 1, onPageChange: fn() },
   play: async ({ args, canvasElement }) => {
@@ -203,7 +199,6 @@ export const StopsAtBoundaries: Story = {
   },
 }
 
-/** The mobile layout has arrows and a status line. */
 export const MobileArrows: Story = {
   args: { layout: 'mobile', onPageChange: fn() },
   play: async ({ args, canvasElement }) => {
@@ -216,7 +211,6 @@ export const MobileArrows: Story = {
   },
 }
 
-/** A page past the end is clamped to the last page. */
 export const ClampsPage: Story = {
   args: { layout: 'full', page: 20, pageCount: 3 },
   play: async ({ canvasElement }) => {

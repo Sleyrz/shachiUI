@@ -43,8 +43,6 @@ export function Radio({
   const disabled = ownDisabled || group?.disabled
   const readOnly = ownReadOnly || group?.readOnly
   const required = ownRequired || group?.required
-  // React derives a radio's onChange from the click event, so preventDefault in
-  // handleClick does not stop it: a read-only radio ignores the change here.
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     if (readOnly) return
     group?.onChange(String(value), event)
