@@ -1,0 +1,124 @@
+/* The layout follows the component's own width (container query), not the viewport. */
+.empty-state {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.empty-state__panel {
+  /* Tone colours of the icon tile. */
+  --empty-state-tile-bg: var(--color-brand-sea-bg);
+  --empty-state-tile-fg: var(--color-brand-sea-default);
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  border: 1px solid var(--color-brand-sea-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: normal;
+  text-align: left;
+}
+
+.empty-state__panel--success {
+  --empty-state-tile-bg: var(--color-feedback-success-tint);
+  --empty-state-tile-fg: var(--color-feedback-success-strong);
+}
+
+.empty-state__panel--warning {
+  --empty-state-tile-bg: var(--color-feedback-warning-tint);
+  /* The strong warning colour is too light on its tint; use the on-tint text colour. */
+  --empty-state-tile-fg: var(--color-feedback-warning-text-on-tint);
+}
+
+.empty-state__panel--danger {
+  --empty-state-tile-bg: var(--color-feedback-danger-tint);
+  --empty-state-tile-fg: var(--color-feedback-danger-strong);
+}
+
+/* Icon tile beside the text, level with the top of the title. */
+.empty-state__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-xs);
+  width: 100%;
+}
+
+.empty-state__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--empty-state-tile-bg);
+  color: var(--empty-state-tile-fg);
+}
+
+.empty-state__text {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  gap: var(--spacing-xs);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.empty-state__title,
+.empty-state__description {
+  margin: 0;
+}
+
+.empty-state__title {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  line-height: normal;
+}
+
+.empty-state__description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.empty-state__meta {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  overflow-wrap: break-word;
+}
+
+/* Main action on the left, secondary on the right; a lone action stays left. */
+.empty-state__actions {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-xs);
+  width: 100%;
+}
+
+/* Narrow: less padding, buttons stacked full width at touch height. */
+@container (max-width: 399px) {
+  .empty-state__panel {
+    padding: var(--spacing-md);
+  }
+
+  .empty-state__actions {
+    flex-direction: column;
+  }
+
+  .empty-state__actions > * {
+    width: 100%;
+  }
+
+  .empty-state__actions > .button {
+    height: 48px;
+  }
+}
