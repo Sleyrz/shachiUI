@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { fn } from 'storybook/test'
+import { expect, fn, userEvent, within } from 'storybook/test'
 import { Checkbox, type CheckboxProps, type CheckboxStatus } from './Checkbox'
 
 const statuses: CheckboxStatus[] = ['default', 'error', 'warning', 'success']
@@ -101,4 +101,40 @@ export const AllStates: Story = {
       ))}
     </div>
   ),
+}
+
+/* ---------- Interaction tests ---------- */
+
+/** A click on the label toggles the box. */
+export const TogglesOnClick: Story = {
+  play: async ({ args, canvasElement }) => {
+    const box = within(canvasElement).getByRole('checkbox', { name: /Email me order updates/ })
+    await userEvent.click(within(canvasElement).getByText('Email me order updates'))
+    await expect(box).toBeChecked()
+    await expect(args.onChange).toHaveBeenCalledTimes(1)
+    await userEvent.click(box)
+    await expect(box).not.toBeChecked()
+    await expect(args.onChange).toHaveBeenCalledTimes(2)
+  },
+}
+
+/** Read-only keeps its state; the caller's onClick still runs. */
+export const ReadOnlyBlocksClick: Story = {
+  args: { readOnly: true, defaultChecked: true, onClick: fn() },
+  play: async ({ args, canvasElement }) => {
+    const box = within(canvasElement).getByRole('checkbox')
+    await expect(box).toHaveAttribute('aria-readonly', 'true')
+    await userEvent.click(box)
+    await expect(args.onClick).toHaveBeenCalledTimes(1)
+    await expect(box).toBeChecked()
+    await expect(args.onChange).not.toHaveBeenCalled()
+  },
+}
+
+/** `indeterminate` is set on the DOM element. */
+export const IndeterminateState: Story = {
+  args: { indeterminate: true },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('checkbox')).toBePartiallyChecked()
+  },
 }
