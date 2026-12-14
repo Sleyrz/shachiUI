@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { fn } from 'storybook/test'
+import { expect, fn, userEvent, within } from 'storybook/test'
 import { Radio } from '../Radio/Radio'
 import { RadioGroup, type RadioGroupProps } from './RadioGroup'
 
@@ -100,5 +100,49 @@ export const Controlled: Story = {
         <code>value: {value}</code>
       </div>
     )
+  },
+}
+
+/* ---------- Interaction tests ---------- */
+
+/** Picking another option reports its value. */
+export const ChangesValue: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('radio', { name: /Standard delivery/ })).toBeChecked()
+    await userEvent.click(canvas.getByRole('radio', { name: /Express delivery/ }))
+    await expect(args.onChange).toHaveBeenCalledWith('express', expect.anything())
+    await expect(canvas.getByRole('radio', { name: /Express delivery/ })).toBeChecked()
+    await expect(canvas.getByRole('radio', { name: /Standard delivery/ })).not.toBeChecked()
+  },
+}
+
+/** Controlled: the change is reported, but `value` decides. A radio's own onChange runs too. */
+export const ControlledValue: Story = {
+  args: { value: 'pickup' },
+  render: (args) => (
+    <RadioGroup {...args}>
+      <Radio value="express" label="Express delivery" onChange={args.onChange as never} />
+      <Radio value="pickup" label="Pickup point" />
+    </RadioGroup>
+  ),
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('radio', { name: 'Express delivery' }))
+    await expect(args.onChange).toHaveBeenCalledWith('express', expect.anything())
+    await expect(args.onChange).toHaveBeenCalledTimes(2)
+    await expect(canvas.getByRole('radio', { name: 'Pickup point' })).toBeChecked()
+  },
+}
+
+/** A read-only group keeps its value. */
+export const ReadOnlyGroup: Story = {
+  args: { readOnly: true },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('radiogroup')).toHaveAttribute('aria-readonly', 'true')
+    await userEvent.click(canvas.getByRole('radio', { name: /Express delivery/ }))
+    await expect(canvas.getByRole('radio', { name: /Standard delivery/ })).toBeChecked()
+    await expect(args.onChange).not.toHaveBeenCalled()
   },
 }
