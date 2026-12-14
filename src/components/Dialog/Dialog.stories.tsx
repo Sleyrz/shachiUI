@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { Button } from '../Button/Button'
 import { Checkbox } from '../Checkbox/Checkbox'
 import { FormField } from '../FormField/FormField'
@@ -135,5 +136,95 @@ export const AllVariants: Story = {
         ))}
       </div>
     )
+  },
+}
+
+const interactive: Story = {
+  args: { onClose: fn(), onConfirm: fn() },
+  render: function Render({ onClose, ...args }) {
+    const [open, setOpen] = useState(false)
+    return (
+      <>
+        <Button variant="primary" onClick={() => setOpen(true)}>
+          Open dialog
+        </Button>
+        <Dialog
+          {...args}
+          open={open}
+          onClose={(reason) => {
+            onClose?.(reason)
+            setOpen(false)
+          }}
+        />
+      </>
+    )
+  },
+}
+
+const openDialog = async (root: HTMLElement) => {
+  await userEvent.click(within(root).getByRole('button', { name: 'Open dialog' }))
+  const dialog = root.querySelector('dialog')!
+  await waitFor(() => expect(dialog.open).toBe(true))
+  return dialog
+}
+
+export const ClosesOnBackdropClick: Story = {
+  ...interactive,
+  args: { ...interactive.args, onClick: fn() },
+  play: async ({ args, canvasElement }) => {
+    const dialog = await openDialog(canvasElement)
+    await userEvent.click(within(dialog).getByRole('heading', { name: 'Share your location?' }))
+    await expect(args.onClick).toHaveBeenCalledTimes(1)
+    await expect(args.onClose).not.toHaveBeenCalled()
+
+    await userEvent.click(dialog)
+    await expect(args.onClose).toHaveBeenCalledWith('backdrop')
+    await waitFor(() => expect(dialog.open).toBe(false))
+  },
+}
+
+export const ClosesOnEscape: Story = {
+  ...interactive,
+  args: { ...interactive.args, onCancel: fn() },
+  play: async ({ args, canvasElement }) => {
+    const dialog = await openDialog(canvasElement)
+    const cancel = new Event('cancel', { cancelable: true })
+    dialog.dispatchEvent(cancel)
+    await expect(cancel.defaultPrevented).toBe(true)
+    await expect(args.onCancel).toHaveBeenCalled()
+    await expect(args.onClose).toHaveBeenCalledWith('escape')
+    await waitFor(() => expect(dialog.open).toBe(false))
+  },
+}
+
+export const FooterButtons: Story = {
+  ...interactive,
+  play: async ({ args, canvasElement }) => {
+    let dialog = await openDialog(canvasElement)
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Share location' }))
+    await expect(args.onConfirm).toHaveBeenCalledTimes(1)
+
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Not now' }))
+    await expect(args.onClose).toHaveBeenCalledWith('cancel-button')
+    await waitFor(() => expect(dialog.open).toBe(false))
+
+    dialog = await openDialog(canvasElement)
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
+    await expect(args.onClose).toHaveBeenLastCalledWith('close-button')
+    await waitFor(() => expect(dialog.open).toBe(false))
+  },
+}
+
+export const DangerAutofocus: Story = {
+  ...interactive,
+  args: { ...interactive.args, ...content.danger },
+  play: async ({ args, canvasElement }) => {
+    const dialog = await openDialog(canvasElement)
+    await expect(dialog).toHaveAttribute('role', 'alertdialog')
+    await expect(within(dialog).getByRole('button', { name: 'Cancel' })).toHaveFocus()
+
+    await userEvent.click(dialog)
+    await expect(args.onClose).not.toHaveBeenCalled()
+    await expect(dialog.open).toBe(true)
   },
 }

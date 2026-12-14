@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { Button } from '../Button/Button'
 import { CircleButton } from '../CircleButton/CircleButton'
 import { Icon } from '../Icon/Icon'
@@ -111,4 +112,96 @@ export const AllPlacements: Story = {
       ])}
     </div>
   ),
+}
+
+const copyButton = (root: HTMLElement) => within(root).getByRole('button', { name: 'Copy link' })
+
+const nextTask = () => new Promise((resolve) => setTimeout(resolve, 0))
+
+export const OpensOnHover: Story = {
+  args: { delay: 50, onOpenChange: fn() },
+  play: async ({ args, canvasElement }) => {
+    const button = copyButton(canvasElement)
+
+    await userEvent.hover(button)
+    const tooltip = await within(canvasElement).findByRole('tooltip')
+    await expect(tooltip).toHaveTextContent('Copy link')
+    await expect(button).toHaveAttribute('aria-describedby', tooltip.id)
+    await expect(args.onOpenChange).toHaveBeenCalledWith(true)
+
+    await userEvent.unhover(button)
+    await userEvent.hover(button)
+    await nextTask()
+    await waitFor(() => expect(within(canvasElement).getByRole('tooltip')).toBeVisible())
+
+    await userEvent.unhover(button)
+    await waitFor(() => expect(within(canvasElement).queryByRole('tooltip')).not.toBeInTheDocument())
+    await expect(args.onOpenChange).toHaveBeenLastCalledWith(false)
+    await expect(button).not.toHaveAttribute('aria-describedby')
+  },
+}
+
+export const OpensOnKeyboardFocus: Story = {
+  args: { onOpenChange: fn() },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+
+    await userEvent.tab()
+    await expect(copyButton(canvasElement)).toHaveFocus()
+    await waitFor(() => expect(canvas.getByRole('tooltip')).toBeVisible())
+    await expect(args.onOpenChange).toHaveBeenCalledWith(true)
+
+    await userEvent.keyboard('{Escape}')
+    await expect(canvas.queryByRole('tooltip')).not.toBeInTheDocument()
+    await expect(args.onOpenChange).toHaveBeenLastCalledWith(false)
+    await userEvent.keyboard('{Escape}')
+    await expect(args.onOpenChange).toHaveBeenCalledTimes(2)
+
+    await userEvent.tab({ shift: true })
+    await userEvent.tab()
+    await waitFor(() => expect(canvas.getByRole('tooltip')).toBeVisible())
+    await userEvent.tab()
+    await expect(canvas.queryByRole('tooltip')).not.toBeInTheDocument()
+  },
+}
+
+export const IgnoresTouch: Story = {
+  args: { delay: 0, onOpenChange: fn() },
+  play: async ({ args, canvasElement }) => {
+    const button = copyButton(canvasElement)
+
+    button.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'touch' }))
+    await nextTask()
+    await expect(args.onOpenChange).not.toHaveBeenCalled()
+
+    button.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }))
+    await waitFor(() => expect(args.onOpenChange).toHaveBeenCalledWith(true))
+  },
+}
+
+export const DisabledNeverOpens: Story = {
+  args: { disabled: true, delay: 0, defaultOpen: true, onOpenChange: fn() },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.queryByRole('tooltip')).not.toBeInTheDocument()
+
+    await userEvent.tab()
+    await userEvent.hover(copyButton(canvasElement))
+    await nextTask()
+    await expect(canvas.queryByRole('tooltip')).not.toBeInTheDocument()
+    await expect(args.onOpenChange).not.toHaveBeenCalled()
+  },
+}
+
+export const Controlled: Story = {
+  args: { open: true, onOpenChange: fn() },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await waitFor(() => expect(canvas.getByRole('tooltip')).toBeVisible())
+
+    copyButton(canvasElement).focus()
+    await userEvent.keyboard('{Escape}')
+    await expect(args.onOpenChange).toHaveBeenCalledWith(false)
+    await waitFor(() => expect(canvas.getByRole('tooltip')).toBeVisible())
+  },
 }

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, fn, userEvent, within } from 'storybook/test'
 import { Breadcrumb, type BreadcrumbItem } from './Breadcrumb'
 
 // Links go nowhere in Storybook.
@@ -108,4 +109,34 @@ export const AllLayouts: Story = {
       ))}
     </div>
   ),
+}
+
+const openHome = fn((e: { preventDefault: () => void }) => e.preventDefault())
+
+export const ExpandsCollapsedPath: Story = {
+  args: {
+    layout: 'collapsed',
+    items: [{ ...longPath[0], onClick: openHome }, ...longPath.slice(1)],
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.queryByRole('link', { name: 'Explore' })).not.toBeInTheDocument()
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Show 3 more levels' }))
+    await expect(canvas.queryByRole('button', { name: /more level/ })).not.toBeInTheDocument()
+    for (const name of ['Explore', 'Saved routes', 'Gdańsk', 'Beaches']) {
+      await expect(canvas.getByRole('link', { name })).toBeInTheDocument()
+    }
+    await expect(canvas.getByText('Brzeźno loop').closest('[aria-current]')).toHaveAttribute('aria-current', 'page')
+
+    await userEvent.click(canvas.getAllByRole('link', { name: 'Home' })[0])
+    await expect(openHome).toHaveBeenCalledTimes(1)
+  },
+}
+
+export const SingleHiddenLevel: Story = {
+  args: { layout: 'collapsed', items: path, itemsAfterCollapse: 2 },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('button', { name: 'Show 1 more level' })).toBeInTheDocument()
+  },
 }

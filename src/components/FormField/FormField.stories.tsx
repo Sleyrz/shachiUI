@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { fn } from 'storybook/test'
+import { expect, fn, userEvent, within } from 'storybook/test'
 import { FormField, type FormFieldControl, type FormFieldProps } from './FormField'
 
 const controls: FormFieldControl[] = ['text', 'select', 'multiline']
@@ -216,5 +216,73 @@ export const Example: Story = {
         />
       </form>
     )
+  },
+}
+
+export const TypingUpdatesCounter: Story = {
+  args: { maxLength: 20, showCounter: true, leadingIcon: 'user' },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    const input = canvas.getByRole('textbox', { name: /Full name/ })
+    await expect(canvas.getByText('0/20')).toBeInTheDocument()
+    await userEvent.type(input, 'Anna')
+    await expect(input).toHaveValue('Anna')
+    await expect(args.onChange).toHaveBeenCalledTimes(4)
+    await expect(canvas.getByText('4/20')).toBeInTheDocument()
+  },
+}
+
+export const ControlledText: Story = {
+  args: { value: 'Anna', maxLength: 20, showCounter: true },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    const input = canvas.getByRole('textbox', { name: /Full name/ })
+    await userEvent.type(input, 'x')
+    await expect(args.onChange).toHaveBeenCalledTimes(1)
+    await expect(input).toHaveValue('Anna')
+    await expect(canvas.getByText('4/20')).toBeInTheDocument()
+  },
+}
+
+export const ReadOnlyBlocksTyping: Story = {
+  args: { readOnly: true, defaultValue: 'Anna Nowak' },
+  play: async ({ args, canvasElement }) => {
+    const input = within(canvasElement).getByRole('textbox', { name: /Full name/ })
+    await userEvent.type(input, 'x')
+    await expect(input).toHaveValue('Anna Nowak')
+    await expect(args.onChange).not.toHaveBeenCalled()
+  },
+}
+
+export const SelectChanges: Story = {
+  args: { control: 'select', defaultValue: '', children: ticketOptions } as Story['args'],
+  play: async ({ args, canvasElement }) => {
+    const select = within(canvasElement).getByRole('combobox', { name: /Full name/ })
+    await expect(canvasElement.querySelector('.form-field')).toHaveClass('form-field--empty')
+    await userEvent.selectOptions(select, 'Jan Kowalski')
+    await expect(args.onChange).toHaveBeenCalledTimes(1)
+    await expect(select).toHaveValue('Jan Kowalski')
+    await expect(canvasElement.querySelector('.form-field')).not.toHaveClass('form-field--empty')
+  },
+}
+
+export const ReadOnlySelect: Story = {
+  args: { control: 'select', readOnly: true, defaultValue: 'Anna Nowak', children: ticketOptions } as Story['args'],
+  play: async ({ canvasElement }) => {
+    const select = within(canvasElement).getByRole('combobox', { name: /Full name/ })
+    await expect(select).toHaveAttribute('aria-readonly', 'true')
+
+    const press = new MouseEvent('mousedown', { bubbles: true, cancelable: true })
+    select.dispatchEvent(press)
+    await expect(press.defaultPrevented).toBe(true)
+
+    const arrow = new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true })
+    select.dispatchEvent(arrow)
+    await expect(arrow.defaultPrevented).toBe(true)
+
+    const tab = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true })
+    select.dispatchEvent(tab)
+    await expect(tab.defaultPrevented).toBe(false)
+    await expect(select).toHaveValue('Anna Nowak')
   },
 }

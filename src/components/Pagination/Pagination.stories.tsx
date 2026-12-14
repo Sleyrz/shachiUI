@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, fn, userEvent, within } from 'storybook/test'
 import { Pagination, type PaginationProps } from './Pagination'
 
 const TOTAL = 117
@@ -154,4 +155,65 @@ export const AllLayouts: Story = {
       ))}
     </div>
   ),
+}
+
+const page = (root: HTMLElement, n: number) => within(root).getByRole('button', { name: `Page ${n}` })
+
+export const NavigatesPages: Story = {
+  args: { layout: 'full', onPageChange: fn() },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(page(canvasElement, 5)).toHaveAttribute('aria-current', 'page')
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Next page' }))
+    await expect(args.onPageChange).toHaveBeenCalledWith(6)
+    await expect(page(canvasElement, 6)).toHaveAttribute('aria-current', 'page')
+    await expect(canvas.getByText('51–60 of 117 routes')).toBeVisible()
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Previous page' }))
+    await expect(args.onPageChange).toHaveBeenLastCalledWith(5)
+
+    await userEvent.click(page(canvasElement, 4))
+    await expect(args.onPageChange).toHaveBeenLastCalledWith(4)
+
+    await userEvent.click(page(canvasElement, 4))
+    await expect(args.onPageChange).toHaveBeenCalledTimes(3)
+  },
+}
+
+export const StopsAtBoundaries: Story = {
+  args: { layout: 'full', page: 1, onPageChange: fn() },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    const previous = canvas.getByRole('button', { name: 'Previous page' })
+    await expect(previous).toBeDisabled()
+    await userEvent.click(previous, { pointerEventsCheck: 0 })
+    await expect(args.onPageChange).not.toHaveBeenCalled()
+
+    await userEvent.click(page(canvasElement, 12))
+    await expect(args.onPageChange).toHaveBeenCalledWith(12)
+    const next = canvas.getByRole('button', { name: 'Next page' })
+    await expect(next).toBeDisabled()
+    await userEvent.click(next, { pointerEventsCheck: 0 })
+    await expect(args.onPageChange).toHaveBeenCalledTimes(1)
+  },
+}
+
+export const MobileArrows: Story = {
+  args: { layout: 'mobile', onPageChange: fn() },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: 'Next page' }))
+    await expect(args.onPageChange).toHaveBeenCalledWith(6)
+    await expect(canvas.getByText('Page 6 of 12')).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Previous page' }))
+    await expect(args.onPageChange).toHaveBeenLastCalledWith(5)
+  },
+}
+
+export const ClampsPage: Story = {
+  args: { layout: 'full', page: 20, pageCount: 3 },
+  play: async ({ canvasElement }) => {
+    await expect(page(canvasElement, 3)).toHaveAttribute('aria-current', 'page')
+  },
 }

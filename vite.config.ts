@@ -11,6 +11,14 @@ const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(file
 export default defineConfig({
   plugins: [react()],
   test: {
+    coverage: {
+      provider: 'v8',
+      exclude: ['**/*.css', 'src/stories/**', '.storybook/**'],
+      thresholds: {
+        functions: 80,
+        lines: 85,
+      },
+    },
     projects: [{
       extends: true,
       plugins: [

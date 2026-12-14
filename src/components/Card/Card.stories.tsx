@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, fn, userEvent, within } from 'storybook/test'
 import { Button } from '../Button/Button'
 import { Card, type CardProps } from './Card'
 
@@ -86,4 +87,50 @@ export const AllStates: Story = {
       ))}
     </div>
   ),
+}
+
+export const TogglesExpanded: Story = {
+  args: { collapsible: true, onExpandedChange: fn() },
+  play: async ({ args, canvasElement }) => {
+    const toggle = within(canvasElement).getByRole('button', { name: /Saved routes/ })
+    const content = canvasElement.querySelector('.card__content')!
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await expect(toggle).toHaveAttribute('aria-controls', content.id)
+    await expect(content).toHaveAttribute('inert')
+
+    await userEvent.click(toggle)
+    await expect(args.onExpandedChange).toHaveBeenCalledWith(true)
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await expect(content).not.toHaveAttribute('inert')
+
+    await userEvent.click(toggle)
+    await expect(args.onExpandedChange).toHaveBeenLastCalledWith(false)
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  },
+}
+
+export const ControlledExpanded: Story = {
+  args: { collapsible: true, expanded: false, onExpandedChange: fn(), children: undefined, footer: undefined },
+  play: async ({ args, canvasElement }) => {
+    const toggle = within(canvasElement).getByRole('button', { name: /Saved routes/ })
+    await expect(toggle).not.toHaveAttribute('aria-controls')
+    await userEvent.click(toggle)
+    await expect(args.onExpandedChange).toHaveBeenCalledWith(true)
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  },
+}
+
+export const FavoriteToggle: Story = {
+  args: {
+    defaultFavorite: undefined,
+    onFavoriteChange: fn(),
+    favoriteLabel: 'Save to favorites',
+    icon: <span data-testid="card-icon">★</span>,
+  },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByTestId('card-icon')).toBeInTheDocument()
+    await userEvent.click(canvas.getByRole('button', { name: 'Save to favorites' }))
+    await expect(args.onFavoriteChange).toHaveBeenCalledWith(true)
+  },
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { fn } from 'storybook/test'
+import { expect, fn, userEvent, within } from 'storybook/test'
 import { Badge, type BadgeColor, type BadgeProps, type BadgeVariant } from './Badge'
 
 const variants: BadgeVariant[] = ['outline', 'solid', 'ghost']
@@ -135,5 +135,29 @@ export const Examples: Story = {
         </div>
       </div>
     )
+  },
+}
+
+export const DismissOnClick: Story = {
+  args: { icon: 'map-pin', children: 'Gdańsk', onDismiss: fn() },
+  play: async ({ args, canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Remove Gdańsk' }))
+    await expect(args.onDismiss).toHaveBeenCalledTimes(1)
+  },
+}
+
+export const GhostDotWithNodes: Story = {
+  args: {
+    variant: 'ghost',
+    dot: true,
+    icon: <span data-testid="badge-icon">★</span>,
+    children: <strong>Sopot</strong>,
+    onDismiss: fn(),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvasElement.querySelector('.badge__dot')).toBeInTheDocument()
+    await expect(canvas.getByTestId('badge-icon')).toBeInTheDocument()
+    await expect(canvas.getByRole('button', { name: 'Remove' })).toBeInTheDocument()
   },
 }

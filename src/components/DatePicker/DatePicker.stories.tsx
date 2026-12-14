@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { fn } from 'storybook/test'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { DatePicker } from './DatePicker'
 
 const today = new Date(2026, 11, 5)
@@ -96,5 +96,123 @@ export const Example: Story = {
         />
       </form>
     )
+  },
+}
+
+const triggerOf = (root: HTMLElement) => within(root).getByRole('button', { name: /Travel date/ })
+
+const day = (root: HTMLElement, iso: string) => {
+  const button = root.querySelector<HTMLButtonElement>(`[data-date="${iso}"]`)
+  if (!button) throw new Error(`No day ${iso} in the calendar`)
+  return button
+}
+
+export const PicksDateWithMouse: Story = {
+  args: { name: 'travel-date' },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    const trigger = triggerOf(canvasElement)
+
+    await userEvent.click(trigger)
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    await expect(trigger).toHaveAttribute('aria-controls', canvas.getByRole('dialog').id)
+    await waitFor(() => expect(day(canvasElement, '2026-12-05')).toHaveFocus())
+
+    await userEvent.click(day(canvasElement, '2026-12-11'))
+    await expect(args.onChange).toHaveBeenCalledWith(new Date(2026, 11, 11))
+    await expect(canvas.queryByRole('dialog')).not.toBeInTheDocument()
+    await expect(trigger).toHaveFocus()
+    await expect(trigger).toHaveTextContent('11 December 2026')
+    await expect(canvasElement.querySelector('input[name="travel-date"]')).toHaveValue('2026-12-11')
+
+    await userEvent.click(trigger)
+    await userEvent.click(trigger)
+    await expect(canvas.queryByRole('dialog')).not.toBeInTheDocument()
+  },
+}
+
+export const KeyboardFlow: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    const trigger = triggerOf(canvasElement)
+    trigger.focus()
+
+    await userEvent.keyboard('{ArrowUp}')
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+
+    await userEvent.keyboard('{ArrowDown}')
+    await waitFor(() => expect(day(canvasElement, '2026-12-05')).toHaveFocus())
+    await userEvent.keyboard('{ArrowRight}')
+    await waitFor(() => expect(day(canvasElement, '2026-12-06')).toHaveFocus())
+    await userEvent.keyboard('{Enter}')
+    await expect(args.onChange).toHaveBeenCalledWith(new Date(2026, 11, 6))
+    await expect(trigger).toHaveFocus()
+
+    await userEvent.keyboard('{ArrowDown}')
+    await waitFor(() => expect(day(canvasElement, '2026-12-06')).toHaveFocus())
+    await userEvent.keyboard('{Escape}')
+    await expect(canvas.queryByRole('dialog')).not.toBeInTheDocument()
+    await expect(trigger).toHaveFocus()
+    await expect(args.onChange).toHaveBeenCalledTimes(1)
+  },
+}
+
+export const TodayAndClear: Story = {
+  args: { defaultValue: new Date(2026, 11, 11), locale: 'pl-PL', todayLabel: 'Dzisiaj', clearLabel: 'Wyczyść' },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    const trigger = triggerOf(canvasElement)
+
+    await userEvent.click(trigger)
+    await userEvent.click(canvas.getByRole('button', { name: 'Dzisiaj' }))
+    await expect(args.onChange).toHaveBeenCalledWith(new Date(2026, 11, 5))
+    await expect(trigger).toHaveTextContent('5 grudnia 2026')
+
+    await userEvent.click(trigger)
+    await userEvent.click(canvas.getByRole('button', { name: 'Wyczyść' }))
+    await expect(args.onChange).toHaveBeenLastCalledWith(null)
+    await expect(trigger).toHaveTextContent('Select a date')
+  },
+}
+
+export const UnavailableAndOutsideClick: Story = {
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(triggerOf(canvasElement))
+
+    await userEvent.click(day(canvasElement, '2026-12-03'))
+    await expect(args.onChange).not.toHaveBeenCalled()
+    await expect(canvas.getByRole('dialog')).toBeInTheDocument()
+
+    await userEvent.click(document.body)
+    await expect(canvas.queryByRole('dialog')).not.toBeInTheDocument()
+  },
+}
+
+export const ReadOnlyDoesNotOpen: Story = {
+  args: { readOnly: true, defaultValue: new Date(2026, 11, 11), defaultOpen: true },
+  play: async ({ canvasElement }) => {
+    const trigger = triggerOf(canvasElement)
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    await userEvent.click(trigger)
+    trigger.focus()
+    await userEvent.keyboard('{ArrowDown}')
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    await expect(trigger).toHaveAttribute('aria-readonly', 'true')
+  },
+}
+
+export const ControlledWithFormat: Story = {
+  args: {
+    value: new Date(2026, 11, 11),
+    formatDate: (d: Date) => `Day ${d.getDate()}`,
+  },
+  play: async ({ args, canvasElement }) => {
+    const trigger = triggerOf(canvasElement)
+    await expect(trigger).toHaveTextContent('Day 11')
+    await userEvent.click(trigger)
+    await userEvent.click(day(canvasElement, '2026-12-12'))
+    await expect(args.onChange).toHaveBeenCalledWith(new Date(2026, 11, 12))
+    await expect(trigger).toHaveTextContent('Day 11')
   },
 }

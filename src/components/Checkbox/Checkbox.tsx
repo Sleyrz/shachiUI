@@ -45,16 +45,14 @@ export function Checkbox({
   const status = ownStatus ?? group?.status ?? 'default'
   const disabled = ownDisabled || group?.disabled
   const readOnly = ownReadOnly || group?.readOnly
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    if (readOnly) return
+    group?.onToggle(String(value), event.target.checked, event)
+    onChange?.(event)
+  }
   const groupProps = group
-    ? {
-        name: group.name,
-        checked: group.value.includes(String(value)),
-        onChange: (event: ChangeEvent<HTMLInputElement>) => {
-          group.onToggle(String(value), event.target.checked, event)
-          onChange?.(event)
-        },
-      }
-    : { name, checked, onChange }
+    ? { name: group.name, checked: group.value.includes(String(value)), onChange: handleChange }
+    : { name, checked, onChange: handleChange }
 
   const classes = [
     'checkbox',
