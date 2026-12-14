@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { fn } from 'storybook/test'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { Button } from '../Button/Button'
 import { Toast, type ToastProps, type ToastTone } from './Toast'
 
@@ -98,5 +98,108 @@ export const Playground: Story = {
         </div>
       </div>
     )
+  },
+}
+
+/* ---------- Interaction tests ---------- */
+
+/** Closes on its own after `duration`. */
+export const ClosesAfterTimeout: Story = {
+  args: { ...examples.success, duration: 300 },
+  play: async ({ args }) => {
+    await waitFor(() => expect(args.onClose).toHaveBeenCalledWith('timeout'), { timeout: 2000 })
+    await expect(args.onClose).toHaveBeenCalledTimes(1)
+  },
+}
+
+/**
+ * Two toasts with the same duration. The reference closes on time; the one under
+ * the pointer or holding focus waits, and its timer restarts when it is left.
+ */
+const referenceClosed = fn()
+
+const PausePair: Story['render'] = (args) => (
+  <div style={{ display: 'grid', gap: 24, justifyItems: 'start' }}>
+    <Toast {...args} />
+    <Toast {...examples.info} title="Reference" duration={args.duration} onClose={referenceClosed} />
+  </div>
+)
+
+export const PausesOnHover: Story = {
+  args: { duration: 300 },
+  render: PausePair,
+  play: async ({ args, canvasElement }) => {
+    referenceClosed.mockClear()
+    const [toast] = within(canvasElement).getAllByRole('status')
+
+    await userEvent.hover(toast)
+    await waitFor(() => expect(referenceClosed).toHaveBeenCalledWith('timeout'), { timeout: 2000 })
+    await expect(args.onClose).not.toHaveBeenCalled()
+
+    await userEvent.unhover(toast)
+    await waitFor(() => expect(args.onClose).toHaveBeenCalledWith('timeout'), { timeout: 2000 })
+  },
+}
+
+export const PausesOnFocus: Story = {
+  args: { duration: 300 },
+  render: PausePair,
+  play: async ({ args, canvasElement }) => {
+    referenceClosed.mockClear()
+    const canvas = within(canvasElement)
+    const [toast] = canvas.getAllByRole('status')
+
+    within(toast).getByRole('button', { name: 'View' }).focus()
+    // Focus moving inside the toast keeps it paused.
+    await userEvent.tab()
+    await expect(within(toast).getByRole('button', { name: 'Dismiss' })).toHaveFocus()
+    await waitFor(() => expect(referenceClosed).toHaveBeenCalledWith('timeout'), { timeout: 2000 })
+    await expect(args.onClose).not.toHaveBeenCalled()
+
+    // Focus leaving the toast restarts the timer.
+    within(toast).getByRole('button', { name: 'Dismiss' }).blur()
+    await waitFor(() => expect(args.onClose).toHaveBeenCalledWith('timeout'), { timeout: 2000 })
+  },
+}
+
+/** Esc, the close button and the action each report what happened. */
+export const DismissActions: Story = {
+  args: { onKeyDown: fn() },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+
+    canvas.getByRole('button', { name: 'View' }).focus()
+    // Other keys only reach the caller's onKeyDown.
+    await userEvent.keyboard('a')
+    await expect(args.onKeyDown).toHaveBeenCalled()
+    await expect(args.onClose).not.toHaveBeenCalled()
+
+    await userEvent.keyboard('{Escape}')
+    await expect(args.onClose).toHaveBeenCalledWith('escape')
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Dismiss' }))
+    await expect(args.onClose).toHaveBeenLastCalledWith('close-button')
+
+    await userEvent.click(canvas.getByRole('button', { name: 'View' }))
+    await expect(args.onAction).toHaveBeenCalledTimes(1)
+  },
+}
+
+/** Without onClose there is no close button and Esc does nothing. Custom icons replace the tone's. */
+export const WithoutOnClose: Story = {
+  args: { onClose: undefined, icon: 'map-2', duration: 300 },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.queryByRole('button', { name: 'Dismiss' })).not.toBeInTheDocument()
+    canvas.getByRole('button', { name: 'View' }).focus()
+    await userEvent.keyboard('{Escape}')
+    await expect(canvas.getByRole('status')).toBeVisible()
+  },
+}
+
+export const CustomIconNode: Story = {
+  args: { icon: <span data-testid="custom-icon">★</span> },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByTestId('custom-icon')).toBeInTheDocument()
   },
 }
