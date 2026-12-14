@@ -49,7 +49,7 @@ export function MenuItem({
     as,
     {
       className: classes,
-      ...(as === 'button' ? { type: 'button', disabled } : {}),
+      ...(as === 'button' ? { type: 'button', disabled } : { 'aria-disabled': disabled || undefined }),
       ...props,
     },
     iconNode && (

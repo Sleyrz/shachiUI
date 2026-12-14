@@ -68,12 +68,12 @@
 }
 
 .button--primary {
-  --button-bg: var(--color-brand-sea-500);
+  --button-bg: var(--color-brand-sea-600);
   --button-fg: var(--color-text-default);
-  --button-border: var(--color-brand-sea-500);
-  --button-bg-hover: var(--color-brand-sea-hover);
+  --button-border: var(--color-brand-sea-600);
+  --button-bg-hover: var(--color-brand-sea-default);
   --button-fg-hover: var(--color-text-default);
-  --button-border-hover: var(--color-brand-sea-hover);
+  --button-border-hover: var(--color-brand-sea-default);
 }
 
 .button--secondary {

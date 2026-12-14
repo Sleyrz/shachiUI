@@ -155,7 +155,7 @@
 }
 
 .badge--disabled {
-  --badge-bg: var(--color-brand-neutral-200);
+  --badge-bg: var(--color-bg-surface);
   --badge-border: var(--color-brand-neutral-400);
   --badge-fg: var(--color-text-secondary);
   --badge-glyph: var(--color-text-secondary);

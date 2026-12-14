@@ -198,7 +198,8 @@ export const ReadOnlyDoesNotOpen: Story = {
     trigger.focus()
     await userEvent.keyboard('{ArrowDown}')
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
-    await expect(trigger).toHaveAttribute('aria-readonly', 'true')
+    await expect(trigger).not.toHaveAttribute('aria-readonly')
+    await expect(trigger).toHaveAccessibleName(expect.stringContaining('Read only'))
   },
 }
 

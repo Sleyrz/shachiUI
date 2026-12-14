@@ -49,7 +49,7 @@ export function Badge({
     typeof icon === 'string' ? <Icon name={icon as IconName} size={glyph} /> : icon
 
   return (
-    <span className={classes} {...props}>
+    <span className={classes} aria-disabled={disabled || undefined} {...props}>
       {isGhost && dot && <span className="badge__dot" aria-hidden="true" />}
       {iconNode && (
         <span className="badge__icon" aria-hidden="true">
