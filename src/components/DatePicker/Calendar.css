@@ -1,0 +1,207 @@
+.calendar {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2xs);
+  width: 360px;
+  max-width: 100%;
+  padding: var(--spacing-sm);
+  border: 1px solid var(--color-brand-sea-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: var(--font-weight-regular);
+  line-height: normal;
+  /* Elevation/Menu */
+  box-shadow:
+    0 12px 24px rgb(13 27 30 / 12%),
+    0 2px 6px rgb(13 27 30 / 8%);
+}
+
+/* Month header */
+
+.calendar__header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.calendar__title {
+  flex: 1 0 0;
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  text-align: center;
+}
+
+.calendar__nav {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-brand-sea-default);
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.calendar__nav:hover {
+  background: var(--color-brand-neutral-200);
+}
+
+.calendar__nav:focus-visible {
+  outline: 2px solid var(--color-brand-sea-dark);
+  outline-offset: -2px;
+}
+
+/* Grid */
+
+.calendar__grid {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.calendar__grid td,
+.calendar__grid th {
+  padding: 0;
+}
+
+.calendar__weekday {
+  width: 48px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  text-align: center;
+}
+
+/* Day cell: 48 px target with a 44 px surface inside. */
+
+.calendar__day {
+  --day-bg: transparent;
+  --day-fg: var(--color-text-primary);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--day-fg);
+  font: inherit;
+  font-size: var(--font-size-base);
+  cursor: pointer;
+}
+
+.calendar__day-surface {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--day-bg);
+  transition: background-color 120ms ease;
+}
+
+.calendar__day:hover:not([aria-disabled='true']) {
+  --day-bg: var(--color-brand-neutral-200);
+}
+
+.calendar__day:focus-visible {
+  outline: none;
+}
+
+.calendar__day:focus-visible .calendar__day-surface {
+  box-shadow: inset 0 0 0 2px var(--color-brand-sea-dark);
+}
+
+.calendar__day--outside {
+  --day-fg: var(--color-text-secondary);
+}
+
+.calendar__day--today {
+  --day-fg: var(--color-brand-sea-default);
+}
+
+.calendar__day--today::after {
+  content: '';
+  position: absolute;
+  top: 36px;
+  left: 22px;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+
+.calendar__day--selected,
+.calendar__day--selected:hover:not([aria-disabled='true']) {
+  --day-bg: var(--color-brand-sea-default);
+  --day-fg: var(--color-brand-neutral-0);
+}
+
+/* Focus stays visible on the filled day: a ring outside the surface. */
+.calendar__day--selected:focus-visible .calendar__day-surface {
+  box-shadow:
+    0 0 0 2px var(--color-bg-card),
+    0 0 0 4px var(--color-brand-sea-dark);
+}
+
+.calendar__day--unavailable {
+  cursor: not-allowed;
+}
+
+/* Days outside the month keep the outside style, as in Figma. */
+.calendar__day--unavailable:not(.calendar__day--outside) {
+  --day-fg: var(--color-brand-neutral-400);
+}
+
+.calendar__day--unavailable:not(.calendar__day--outside)::before {
+  content: '';
+  position: absolute;
+  top: 23.25px;
+  left: 13px;
+  width: 22px;
+  height: 1.5px;
+  background: var(--color-brand-neutral-400);
+}
+
+.calendar__day--unavailable.calendar__day--today::after {
+  background: var(--color-brand-neutral-400);
+}
+
+/* Footer */
+
+.calendar__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  width: 100%;
+  padding-top: var(--spacing-2xs);
+  border-top: 1px solid var(--color-border-default);
+}
+
+.calendar__note {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.calendar__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
