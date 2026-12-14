@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { fn } from 'storybook/test'
+import { expect, fn, userEvent, within } from 'storybook/test'
 import { Radio, type RadioProps, type RadioStatus } from './Radio'
 
 const statuses: RadioStatus[] = ['default', 'error', 'warning', 'success']
@@ -93,4 +93,28 @@ export const AllStates: Story = {
       ))}
     </div>
   ),
+}
+
+/* ---------- Interaction tests ---------- */
+
+/** A click on the label selects the radio. */
+export const SelectsOnClick: Story = {
+  play: async ({ args, canvasElement }) => {
+    const radio = within(canvasElement).getByRole('radio')
+    await userEvent.click(canvasElement.querySelector('.radio__label')!)
+    await expect(radio).toBeChecked()
+    await expect(args.onChange).toHaveBeenCalledTimes(1)
+  },
+}
+
+/** Read-only stays unselected; the caller's onClick still runs. */
+export const ReadOnlyBlocksClick: Story = {
+  args: { readOnly: true, onClick: fn() },
+  play: async ({ args, canvasElement }) => {
+    const radio = within(canvasElement).getByRole('radio')
+    await userEvent.click(radio)
+    await expect(args.onClick).toHaveBeenCalledTimes(1)
+    await expect(radio).not.toBeChecked()
+    await expect(args.onChange).not.toHaveBeenCalled()
+  },
 }
