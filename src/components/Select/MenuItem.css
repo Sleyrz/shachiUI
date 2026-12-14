@@ -1,0 +1,95 @@
+.menu-item {
+  --menu-item-bg: transparent;
+  --menu-item-fg: var(--color-text-primary);
+  --menu-item-meta: var(--color-text-secondary);
+  --menu-item-glyph: var(--color-brand-sea-default);
+
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  margin: 0;
+  padding: var(--spacing-sm);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--menu-item-bg);
+  color: var(--menu-item-fg);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: normal;
+  text-align: left;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition: background-color 120ms ease;
+}
+
+.menu-item__icon,
+.menu-item__check {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--menu-item-glyph);
+}
+
+.menu-item__text {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: var(--spacing-3xs);
+  min-width: 0;
+}
+
+.menu-item__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menu-item__meta {
+  color: var(--menu-item-meta);
+  font-size: var(--font-size-xs);
+}
+
+/* States */
+
+.menu-item:hover:not(.menu-item--disabled) {
+  --menu-item-bg: var(--color-brand-neutral-200);
+  --menu-item-meta: var(--color-brand-neutral-800);
+}
+
+.menu-item--selected,
+.menu-item--selected:hover:not(.menu-item--disabled) {
+  --menu-item-bg: var(--color-brand-sea-bg);
+  --menu-item-fg: var(--color-brand-sea-dark);
+  --menu-item-meta: var(--color-brand-neutral-800);
+}
+
+/* Focus: real focus in a menu, the active option in a listbox. */
+.menu-item--active,
+.menu-item:focus-visible {
+  --menu-item-bg: var(--color-brand-sea-bg);
+  --menu-item-meta: var(--color-brand-neutral-800);
+
+  box-shadow: inset 0 0 0 2px var(--color-brand-sea-accent);
+}
+
+.menu-item--disabled {
+  --menu-item-fg: var(--color-brand-neutral-500);
+  --menu-item-glyph: var(--color-brand-neutral-500);
+
+  cursor: not-allowed;
+}
+
+.menu-item--danger {
+  --menu-item-fg: var(--color-feedback-danger-strong);
+  --menu-item-glyph: var(--color-feedback-danger-strong);
+}
+
+.menu-divider {
+  flex-shrink: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-border-default);
+}
