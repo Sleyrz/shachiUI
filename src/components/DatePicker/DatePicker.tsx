@@ -40,8 +40,12 @@ export type DatePickerProps = Pick<
   required?: boolean
   optional?: boolean
   optionalLabel?: string
+  /** Read by screen readers after the label when `required` is set. */
+  requiredLabel?: string
   disabled?: boolean
   readOnly?: boolean
+  /** Read by screen readers after the label when `readOnly` is set. */
+  readOnlyLabel?: string
   /** Opens the calendar on first render. */
   defaultOpen?: boolean
   className?: string
@@ -70,8 +74,10 @@ export function DatePicker({
   required,
   optional = false,
   optionalLabel = 'Optional',
+  requiredLabel = 'Required',
   disabled = false,
   readOnly = false,
+  readOnlyLabel = 'Read only',
   defaultOpen = false,
   locale = 'en-GB',
   className,
@@ -145,6 +151,8 @@ export function DatePicker({
                 *
               </span>
             )}
+            {required && <span className="form-field__sr-only">, {requiredLabel}</span>}
+            {readOnly && <span className="form-field__sr-only">, {readOnlyLabel}</span>}
           </label>
           {optional && !required && <span className="form-field__optional">{optionalLabel}</span>}
         </div>
@@ -169,8 +177,6 @@ export function DatePicker({
             aria-labelledby={`${labelId} ${valueId}`}
             aria-describedby={[descriptionId, messageId].filter(Boolean).join(' ') || undefined}
             aria-invalid={effectiveStatus === 'error' || undefined}
-            aria-required={required || undefined}
-            aria-readonly={readOnly || undefined}
             onClick={() => !readOnly && setOpen((o) => !o)}
             onKeyDown={(e) => {
               if (e.key === 'ArrowDown' && !readOnly) {
