@@ -1,0 +1,296 @@
+/* The <dialog> is only a frame; the card is .drawer__panel, so a click on the
+   dialog element itself always means the backdrop. */
+.drawer {
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: normal;
+  overflow: visible;
+}
+
+.drawer::backdrop {
+  background: color-mix(in srgb, var(--color-brand-neutral-950) 40%, transparent);
+}
+
+.drawer__panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: inherit;
+  border: 1px solid var(--color-brand-sea-default);
+  background: var(--color-bg-card);
+  box-shadow:
+    0 2px 6px rgb(13 27 30 / 8%),
+    0 12px 24px rgb(13 27 30 / 12%);
+  overflow: hidden;
+  transition: transform 200ms ease;
+}
+
+.drawer--dragging .drawer__panel {
+  transition: none;
+}
+
+.drawer__handle-area {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.drawer--dragging .drawer__handle-area {
+  cursor: grabbing;
+}
+
+.drawer__handle {
+  width: 40px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-brand-neutral-600);
+}
+
+.drawer__header {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: var(--spacing-2xs);
+  padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-md);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.drawer__title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.drawer__title {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  line-height: normal;
+}
+
+.drawer__close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  outline: none;
+  transition: background-color 120ms ease;
+}
+
+.drawer__close:hover {
+  background: var(--color-brand-sea-bg);
+}
+
+.drawer__close:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-brand-sea-accent);
+}
+
+.drawer__description {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.drawer__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  min-height: 0;
+  padding: var(--spacing-lg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Form fields fill the drawer width. */
+.drawer__body .form-field {
+  width: 100%;
+}
+
+.drawer__footer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-top: 1px solid var(--color-border-default);
+}
+
+/* Side panel: full height on the right. */
+.drawer--side:modal,
+.drawer--auto:modal {
+  inset: 0 0 0 auto;
+  width: 400px;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+}
+
+.drawer--side .drawer__panel,
+.drawer--auto .drawer__panel {
+  border-right: 0;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+
+@starting-style {
+  .drawer--side:modal .drawer__panel,
+  .drawer--auto:modal .drawer__panel {
+    transform: translateX(100%);
+  }
+}
+
+/* Bottom sheet: full width at the bottom, with a drag handle and stacked
+   full-width actions, the main action on top. */
+.drawer--sheet:modal {
+  inset: auto 0 0;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 90dvh;
+  margin: 0;
+}
+
+.drawer--sheet .drawer__panel {
+  border-bottom: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.drawer--sheet .drawer__handle-area {
+  display: flex;
+}
+
+.drawer--sheet .drawer__header {
+  padding: var(--spacing-2xs) var(--spacing-xs) var(--spacing-sm) var(--spacing-md);
+}
+
+.drawer--sheet .drawer__close {
+  width: 44px;
+  height: 44px;
+}
+
+.drawer--sheet .drawer__body {
+  padding: var(--spacing-md);
+}
+
+.drawer--sheet .drawer__footer {
+  flex-direction: column-reverse;
+  align-items: stretch;
+  padding: var(--spacing-md);
+}
+
+.drawer--sheet .drawer__footer > .button {
+  width: 100%;
+  height: 48px;
+}
+
+@starting-style {
+  .drawer--sheet:modal .drawer__panel {
+    transform: translateY(100%);
+  }
+}
+
+/* --breakpoint-sm (480px); custom properties cannot be used in media queries.
+   Same rules as .drawer--sheet above. */
+@media (max-width: 479.98px) {
+  .drawer--auto:modal {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 90dvh;
+  }
+
+  .drawer--auto .drawer__panel {
+    border-right: 1px solid var(--color-brand-sea-default);
+    border-bottom: 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .drawer--auto .drawer__handle-area {
+    display: flex;
+  }
+
+  .drawer--auto .drawer__header {
+    padding: var(--spacing-2xs) var(--spacing-xs) var(--spacing-sm) var(--spacing-md);
+  }
+
+  .drawer--auto .drawer__close {
+    width: 44px;
+    height: 44px;
+  }
+
+  .drawer--auto .drawer__body {
+    padding: var(--spacing-md);
+  }
+
+  .drawer--auto .drawer__footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    padding: var(--spacing-md);
+  }
+
+  .drawer--auto .drawer__footer > .button {
+    width: 100%;
+    height: 48px;
+  }
+
+  @starting-style {
+    .drawer--auto:modal .drawer__panel {
+      transform: translateY(100%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer__panel {
+    transition: none;
+  }
+}
+
+/* Rendered in place (modal={false}): no positioning, just the panel. */
+.drawer--inline {
+  position: static;
+  display: block;
+  margin: 0;
+}
+
+.drawer--inline .drawer__panel {
+  border: 1px solid var(--color-brand-sea-default);
+}
+
+.drawer--inline.drawer--side,
+.drawer--inline.drawer--auto {
+  width: 400px;
+  max-width: 100%;
+  height: 600px;
+}
+
+.drawer--inline.drawer--sheet {
+  width: 375px;
+  max-width: 100%;
+}
