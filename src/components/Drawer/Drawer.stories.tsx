@@ -1,5 +1,6 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { Button } from '../Button/Button'
 import { Checkbox } from '../Checkbox/Checkbox'
 import { FormField } from '../FormField/FormField'
@@ -175,5 +176,151 @@ export const AllVariants: Story = {
         ))}
       </div>
     )
+  },
+}
+
+/* ---------- Interaction tests ---------- */
+
+/** Opens from a button; every dismissal goes to `args.onClose` and closes it. */
+const interactive: Story = {
+  args: { onClose: fn(), onConfirm: fn(), onSecondary: fn() },
+  render: function Render({ onClose, ...args }) {
+    const [open, setOpen] = useState(false)
+    return (
+      <>
+        <Button variant="primary" onClick={() => setOpen(true)}>
+          Open drawer
+        </Button>
+        <Drawer
+          {...args}
+          open={open}
+          onClose={(reason) => {
+            onClose?.(reason)
+            setOpen(false)
+          }}
+        >
+          {bodies.layers}
+        </Drawer>
+      </>
+    )
+  },
+}
+
+const openDrawer = async (root: HTMLElement) => {
+  await userEvent.click(within(root).getByRole('button', { name: 'Open drawer' }))
+  const dialog = within(root).getByRole('dialog', { hidden: true }) as HTMLDialogElement
+  await waitFor(() => expect(dialog.open).toBe(true))
+  return dialog
+}
+
+/** A click on the backdrop closes it; a click on the panel does not. */
+export const ClosesOnBackdropClick: Story = {
+  ...interactive,
+  play: async ({ args, canvasElement }) => {
+    const dialog = await openDrawer(canvasElement)
+
+    await userEvent.click(within(dialog).getByRole('heading', { name: 'Filter stops' }))
+    await expect(args.onClose).not.toHaveBeenCalled()
+
+    // The <dialog> element itself is the backdrop; its panel fills only part of it.
+    await userEvent.click(dialog)
+    await expect(args.onClose).toHaveBeenCalledWith('backdrop')
+    await waitFor(() => expect(dialog.open).toBe(false))
+  },
+}
+
+export const BackdropClickDisabled: Story = {
+  ...interactive,
+  args: { ...interactive.args, closeOnBackdropClick: false, onClick: fn() },
+  play: async ({ args, canvasElement }) => {
+    const dialog = await openDrawer(canvasElement)
+    await userEvent.click(dialog)
+    await expect(args.onClick).toHaveBeenCalled()
+    await expect(args.onClose).not.toHaveBeenCalled()
+    await expect(dialog.open).toBe(true)
+  },
+}
+
+/** Esc fires the dialog's `cancel` event; the drawer reports it and waits for the parent. */
+export const ClosesOnEscape: Story = {
+  ...interactive,
+  args: { ...interactive.args, onCancel: fn() },
+  play: async ({ args, canvasElement }) => {
+    const dialog = await openDrawer(canvasElement)
+    // Synthetic key presses do not trigger the browser's own Esc handling, so send its event.
+    const cancel = new Event('cancel', { cancelable: true })
+    dialog.dispatchEvent(cancel)
+    await expect(cancel.defaultPrevented).toBe(true)
+    await expect(args.onCancel).toHaveBeenCalled()
+    await expect(args.onClose).toHaveBeenCalledWith('escape')
+    await waitFor(() => expect(dialog.open).toBe(false))
+  },
+}
+
+/** The close button dismisses; the footer buttons call their own handlers. */
+export const CloseButtonAndActions: Story = {
+  ...interactive,
+  play: async ({ args, canvasElement }) => {
+    const dialog = await openDrawer(canvasElement)
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Show 12 stops' }))
+    await expect(args.onConfirm).toHaveBeenCalledTimes(1)
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Clear all' }))
+    await expect(args.onSecondary).toHaveBeenCalledTimes(1)
+    await expect(args.onClose).not.toHaveBeenCalled()
+
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
+    await expect(args.onClose).toHaveBeenCalledWith('close-button')
+    await waitFor(() => expect(dialog.open).toBe(false))
+  },
+}
+
+/** Dragging the sheet's handle down past 80 px closes it; a shorter drag snaps back. */
+export const DragToClose: Story = {
+  ...interactive,
+  args: { ...interactive.args, layout: 'sheet' },
+  play: async ({ args, canvasElement }) => {
+    const dialog = await openDrawer(canvasElement)
+    const handle = dialog.querySelector<HTMLElement>('.drawer__handle-area')!
+    const panel = dialog.querySelector<HTMLElement>('.drawer__panel')!
+    // One user-event instance, so a press in one call is still held in the next.
+    const user = userEvent.setup()
+
+    // A short drag: the panel follows the pointer, then snaps back.
+    await user.pointer([
+      { keys: '[MouseLeft>]', target: handle, coords: { clientX: 10, clientY: 100 } },
+      { target: handle, coords: { clientX: 10, clientY: 140 } },
+    ])
+    await expect(panel.style.transform).toBe('translateY(40px)')
+    await expect(dialog).toHaveClass('drawer--dragging')
+    await user.pointer({ keys: '[/MouseLeft]', target: handle, coords: { clientX: 10, clientY: 140 } })
+    await expect(dialog).not.toHaveClass('drawer--dragging')
+    await expect(args.onClose).not.toHaveBeenCalled()
+
+    // The right button does not drag.
+    await user.pointer([
+      { keys: '[MouseRight>]', target: handle, coords: { clientX: 10, clientY: 100 } },
+      { target: handle, coords: { clientX: 10, clientY: 300 } },
+      { keys: '[/MouseRight]', target: handle, coords: { clientX: 10, clientY: 300 } },
+    ])
+    await expect(args.onClose).not.toHaveBeenCalled()
+
+    // A cancelled drag snaps back even past the threshold.
+    await user.pointer([
+      { keys: '[MouseLeft>]', target: handle, coords: { clientX: 10, clientY: 100 } },
+      { target: handle, coords: { clientX: 10, clientY: 300 } },
+    ])
+    handle.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, pointerId: 1, clientY: 300 }))
+    await waitFor(() => expect(dialog).not.toHaveClass('drawer--dragging'))
+    await user.pointer({ keys: '[/MouseLeft]', target: handle, coords: { clientX: 10, clientY: 300 } })
+    await expect(args.onClose).not.toHaveBeenCalled()
+
+    // A long drag closes it.
+    await user.pointer([
+      { keys: '[MouseLeft>]', target: handle, coords: { clientX: 10, clientY: 100 } },
+      { target: handle, coords: { clientX: 10, clientY: 200 } },
+      { keys: '[/MouseLeft]', target: handle, coords: { clientX: 10, clientY: 200 } },
+    ])
+    await expect(args.onClose).toHaveBeenCalledWith('drag')
+    await waitFor(() => expect(dialog.open).toBe(false))
   },
 }
