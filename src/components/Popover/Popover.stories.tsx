@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { Button } from '../Button/Button'
 import { Switch } from '../Switch/Switch'
 import { Popover, type PopoverPlacement, type PopoverProps } from './Popover'
@@ -132,5 +133,150 @@ export const AllPlacements: Story = {
         )}
       </div>
     )
+  },
+}
+
+/* ---------- Interaction tests ---------- */
+
+/** Uncontrolled popover with a trigger, plus another button to press outside. */
+const interactive: Story = {
+  args: {
+    onOpenChange: fn(),
+    onConfirm: fn(),
+    trigger: (props) => (
+      <Button variant="ghost" {...props}>
+        Map layers
+      </Button>
+    ),
+  },
+  render: (args) => (
+    <div style={stage}>
+      <div style={{ display: 'flex', gap: 24, alignItems: 'start' }}>
+        <Popover {...args}>
+          <LayerSwitches />
+        </Popover>
+        <Button variant="ghost">Elsewhere</Button>
+      </div>
+    </div>
+  ),
+}
+
+const triggerOf = (root: HTMLElement) => within(root).getByRole('button', { name: 'Map layers' })
+
+/** The trigger opens it and moves focus to the card; a second press closes it. */
+export const TogglesWithTrigger: Story = {
+  ...interactive,
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    const trigger = triggerOf(canvasElement)
+
+    await userEvent.click(trigger)
+    const card = canvas.getByRole('dialog', { name: 'Map layers' })
+    await expect(args.onOpenChange).toHaveBeenCalledWith(true, undefined)
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    await expect(trigger).toHaveAttribute('aria-controls', card.id)
+    await expect(card).toHaveFocus()
+
+    await userEvent.click(trigger)
+    await expect(args.onOpenChange).toHaveBeenLastCalledWith(false, 'trigger')
+    await expect(canvas.queryByRole('dialog')).not.toBeInTheDocument()
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+  },
+}
+
+/** A press outside closes it. Focus returns to the trigger unless the press focused something else. */
+export const ClosesOnOutsideClick: Story = {
+  ...interactive,
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    const trigger = triggerOf(canvasElement)
+
+    await userEvent.click(trigger)
+    // A press inside the card keeps it open.
+    await userEvent.click(canvas.getByText('Choose what the map shows.'))
+    await expect(canvas.getByRole('dialog')).toBeInTheDocument()
+
+    await userEvent.click(document.body)
+    await expect(args.onOpenChange).toHaveBeenLastCalledWith(false, 'outside')
+    await expect(canvas.queryByRole('dialog')).not.toBeInTheDocument()
+    await waitFor(() => expect(trigger).toHaveFocus())
+
+    await userEvent.click(trigger)
+    const elsewhere = canvas.getByRole('button', { name: 'Elsewhere' })
+    await userEvent.click(elsewhere)
+    await expect(args.onOpenChange).toHaveBeenLastCalledWith(false, 'outside')
+    // Give the focus check its turn, then make sure it left focus where the press put it.
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    await expect(elsewhere).toHaveFocus()
+  },
+}
+
+/** Esc closes it and returns focus to the trigger. */
+export const ClosesOnEscape: Story = {
+  ...interactive,
+  play: async ({ args, canvasElement }) => {
+    const trigger = triggerOf(canvasElement)
+    await userEvent.click(trigger)
+    // Esc on the switches inside the card bubbles up to the popover.
+    await userEvent.tab()
+    await userEvent.keyboard('{Escape}')
+    await expect(args.onOpenChange).toHaveBeenLastCalledWith(false, 'escape')
+    await expect(trigger).toHaveFocus()
+
+    // Esc with the popover closed is left alone.
+    await userEvent.keyboard('{Escape}')
+    await expect(args.onOpenChange).toHaveBeenCalledTimes(2)
+  },
+}
+
+/** The secondary button cancels, the close button closes, and the main action calls onConfirm. */
+export const CancelAndCloseButtons: Story = {
+  ...interactive,
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    const trigger = triggerOf(canvasElement)
+
+    await userEvent.click(trigger)
+    await userEvent.click(canvas.getByRole('button', { name: 'Reset' }))
+    await expect(args.onOpenChange).toHaveBeenLastCalledWith(false, 'cancel-button')
+    await expect(trigger).toHaveFocus()
+
+    await userEvent.click(trigger)
+    await userEvent.click(canvas.getByRole('button', { name: 'Close' }))
+    await expect(args.onOpenChange).toHaveBeenLastCalledWith(false, 'close-button')
+    await expect(trigger).toHaveFocus()
+
+    await userEvent.click(trigger)
+    await userEvent.click(canvas.getByRole('button', { name: 'Apply' }))
+    await expect(args.onConfirm).toHaveBeenCalledTimes(1)
+  },
+}
+
+/** Danger tone focuses Cancel on open; a custom onSecondary replaces the default close. */
+export const DangerFocusesCancel: Story = {
+  ...interactive,
+  args: { ...interactive.args, ...confirm, onSecondary: fn() },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(triggerOf(canvasElement))
+    const cancel = canvas.getByRole('button', { name: 'Cancel' })
+    await expect(cancel).toHaveFocus()
+    await expect(canvas.getByRole('button', { name: 'Remove' })).toHaveClass('button--danger')
+
+    await userEvent.click(cancel)
+    await expect(args.onSecondary).toHaveBeenCalledTimes(1)
+    await expect(args.onOpenChange).toHaveBeenCalledTimes(1)
+  },
+}
+
+/** Controlled: requests to close are reported, but `open` decides. */
+export const Controlled: Story = {
+  ...interactive,
+  args: { ...interactive.args, open: true },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: 'Close' }))
+    await expect(args.onOpenChange).toHaveBeenCalledWith(false, 'close-button')
+    await expect(canvas.getByRole('dialog')).toBeInTheDocument()
   },
 }
