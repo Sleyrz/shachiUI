@@ -1,3 +1,42 @@
+# shachiUI
+
+React component library with design tokens, documented in Storybook.
+
+## Build
+
+```sh
+npm run build
+```
+
+Outputs `dist/index.js` (ES module), `dist/style.css` (component styles and tokens) and `.d.ts` types.
+
+## Use in a project
+
+Install from a local checkout (or, once published, from the registry):
+
+```sh
+npm install ../shachiUI
+```
+
+Import the styles once, at the app entry, then the components:
+
+```tsx
+import '@sleyrz/shachi-ui/style.css'
+import { Button } from '@sleyrz/shachi-ui'
+
+<Button variant="primary">Save</Button>
+```
+
+React 19 is a peer dependency: the project provides its own `react` and `react-dom`.
+
+## Development
+
+- `npm run storybook`: component docs and interaction tests on port 6006
+- `npm run dev`: playground app (`src/App.tsx`)
+- New public components must be exported from `src/index.ts`
+
+---
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

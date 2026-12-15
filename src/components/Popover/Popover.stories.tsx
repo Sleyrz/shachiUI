@@ -74,7 +74,7 @@ const meta = {
       url: 'https://www.figma.com/design/jfdFFhtEQ8Ol23O2I1pR3x/Shachi-UI?node-id=116-2834',
     },
   },
-  args: { placement: 'bottom', showClose: true, trigger: () => null, ...form },
+  args: { placement: 'bottom', showClose: true, trigger: (() => null) as PopoverProps['trigger'], ...form },
   argTypes: {
     placement: { control: 'inline-radio', options: ['top', 'right', 'bottom', 'left'] },
     tone: { control: 'inline-radio', options: ['default', 'danger'] },
